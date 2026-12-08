@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B5CAD">
-<title>BRC Play Build249</title>
+<title>BRC Play Build250</title>
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box}
@@ -449,11 +449,25 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 .double-loser-tree .single-bracket-match .sb-detail{font-size:11px!important;line-height:1.25!important}
 .double-loser-tree .single-bracket-match .sb-vs{font-size:10px!important;line-height:1.2!important}
 .double-final-tree>.single-bracket-round:nth-child(2)>h4{white-space:nowrap!important;font-size:14px!important;letter-spacing:0!important}
+
+/* Build250: cloud sign-in layout */
+#cloudGate[hidden]{display:none!important}
+#cloudGate{box-sizing:border-box;padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom))!important;color:white}
+#cloudGate .cloud-panel{width:100%;max-width:440px;margin:clamp(16px,5vh,48px) auto!important}
+#cloudGate h2{font-size:26px;line-height:1.25;margin:0 0 16px;color:white}
+#cloudMessage{line-height:1.5;overflow-wrap:anywhere;margin:0 0 24px;color:white}
+#cloudActions,#cloudGate .cloud-login{display:flex;flex-direction:column;gap:12px}
+#cloudGate button,#cloudGate input{box-sizing:border-box;width:100%;min-height:48px;margin:0!important;border-radius:12px;font-size:16px;line-height:1.4;padding:12px 14px}
+#cloudGate input{background:white;color:#222;border:1px solid #d5dce6}
+#cloudGate .cloud-login{margin-top:8px;padding-top:20px;border-top:1px solid #ffffff66}
+#cloudGate .cloud-login-title{font-size:14px;font-weight:700;color:white;margin:0}
+#cloudGate .cloud-backup{margin-top:28px!important;background:transparent!important;color:white!important;border:1px solid #ffffff88}
+#cloudActions p{overflow-wrap:anywhere}
 </style>
 </head>
-<body><div id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:#0B5CAD;overflow:auto;padding:24px"><div style="max-width:480px;margin:auto"><h2>BRC Play Build249</h2><p id="cloudMessage">Firebaseに接続しています…</p><div id="cloudActions"></div><button class="primary" onclick="window.brcBackup()">端末データのバックアップ</button></div></div><div class="w" id="brcMain" inert>
+<body><div id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:#0B5CAD;overflow:auto;padding:24px"><div class="cloud-panel"><h2>BRC Play Build250</h2><p id="cloudMessage">Firebaseに接続しています…</p><div id="cloudActions"></div><button class="primary cloud-backup" onclick="window.brcBackup()">端末データのバックアップ</button></div></div><div class="w" id="brcMain" inert>
 <section id="home" class="screen active">
-<div class="home-title"><img src="assets/icon.png"><h1>BRC Play</h1><div class="build">Build249</div></div>
+<div class="home-title"><img src="assets/icon.png"><h1>BRC Play</h1><div class="build">Build250</div></div>
 <button class="menu-card" onclick="show('member')"><div class="menu-icon">👥</div><div class="menu-text"><b>メンバー</b><span>登録・編集・レート確認</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('carc')"><div class="menu-icon">🏰</div><div class="menu-text"><b>カルカソンヌ</b><span>対戦結果・履歴</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('rummy')"><div class="menu-icon">🎲</div><div class="menu-text"><b>ラミィキューブ</b><span>卓結果・累計ランキング</span></div><div class="menu-arrow">›</div></button>
@@ -461,7 +475,7 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 <button class="menu-card" onclick="show('tournament')"><div class="menu-icon">🏆</div><div class="menu-text"><b>大会</b><span>大会方式・組み合わせ・得点入力</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('historyPage')"><div class="menu-icon">📜</div><div class="menu-text"><b>練習会履歴</b><span>過去の練習会を確認</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('dataManage')"><div class="menu-icon">⚙️</div><div class="menu-text"><b>データ管理</b><span>バックアップ・読み込み・初期化</span></div><div class="menu-arrow">›</div></button>
-<button class="primary" onclick="window.brcAccount()">同期・端末管理</button><p id="cloudStatus" class="small"></p><div class="footer">BRC Play Build249</div>
+<button class="primary" onclick="window.brcAccount()">同期・端末管理</button><p id="cloudStatus" class="small"></p><div class="footer">BRC Play Build250</div>
 </section>
 
 <section id="carc" class="screen">
@@ -1859,7 +1873,7 @@ function exportData(){
   const backup=JSON.parse(JSON.stringify(db));
   backup.exportedAt=new Date().toISOString();
   backup.app='BRC Play';
-  backup.build='Build249';
+  backup.build='Build250';
   backup.tournamentState=tournamentState;
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -1943,8 +1957,8 @@ const gate=document.getElementById('cloudGate'),main=document.getElementById('br
 let rev=null,ready=false,busy=false,queued=false,failed=false,unsub=()=>{},deviceUnsub=()=>{},generation=0;
 function lock(message){gate.hidden=false;main.inert=true;msg.textContent=message;actions.replaceChildren()}
 function unlock(){gate.hidden=true;main.inert=false;status.textContent='☁️ 同期済み'}
-function button(label,fn){const b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){msg.textContent='エラー：'+e.message}finally{b.disabled=false}};actions.append(b);return b}
-function login(){const e=document.createElement('input'),p=document.createElement('input');e.type='email';e.placeholder='管理者メールアドレス';p.type='password';p.placeholder='パスワード';p.style.marginTop='8px';actions.append(e,p);button('管理者ログイン',async()=>{await signInWithEmailAndPassword(auth,e.value,p.value);p.value=''})}
+function button(label,fn,parent=actions){const b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){msg.textContent='エラー：'+e.message}finally{b.disabled=false}};parent.append(b);return b}
+function login(){const e=document.createElement('input'),p=document.createElement('input');e.type='email';e.placeholder='管理者メールアドレス';p.type='password';p.placeholder='パスワード';e.autocomplete='username';p.autocomplete='current-password';e.setAttribute('aria-label','管理者メールアドレス');p.setAttribute('aria-label','パスワード');const group=document.createElement('div'),title=document.createElement('div');group.className='cloud-login';title.className='cloud-login-title';title.textContent='管理者の方はこちら';group.append(title,e,p);actions.append(group);button('管理者ログイン',async()=>{await signInWithEmailAndPassword(auth,e.value,p.value);p.value=''},group)}
 function fail(e){ready=false;failed=true;lock('同期できません：'+e.message+'。端末データをバックアップしてから再接続してください。');button('再接続（共有データを読み直す）',()=>{if(confirm('未送信の変更は共有データで置き換わります。バックアップは済みましたか？'))location.reload()})}
 function preserve(raw){localStorage.setItem('brc249-recovery-'+Date.now(),raw)}
 async function startShared(g){if(g!==generation||failed)return;lock('共有データを確認しています…');const snap=await getDocFromServer(shared);if(g!==generation)return;if(!snap.exists()){lock('共有データはまだありません。管理者の初回移行をお待ちください。');if(window.brcIsAdmin)button('この端末のデータを初回移行',async()=>{if(!confirm('この端末が正しい最新版のデータを持っていますか？先にバックアップしてください。'))return;const raw=brcSnapshot();await runTransaction(fs,async tx=>{if((await tx.get(shared)).exists())throw Error('すでに移行済みです');tx.set(shared,{payload:raw,revision:1,updatedAt:serverTimestamp()})});await startShared(g)});else button('再確認',()=>startShared(g));return}

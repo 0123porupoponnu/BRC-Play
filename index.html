@@ -5,8 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B5CAD">
-<title>BRC Play Build251</title>
-<link rel="manifest" href="manifest.json">
+<title>BRC Play Build252</title>
+<link rel="manifest" href="manifest.json?v=252">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=252">
+<link rel="icon" type="image/png" sizes="192x192" href="brc-icon-192.png?v=252">
+<meta name="apple-mobile-web-app-title" content="BRC Play">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;background:linear-gradient(160deg,#0B5CAD,#3AA0FF);color:#fff;min-height:100vh}
@@ -450,7 +453,7 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 .double-loser-tree .single-bracket-match .sb-vs{font-size:10px!important;line-height:1.2!important}
 .double-final-tree>.single-bracket-round:nth-child(2)>h4{white-space:nowrap!important;font-size:14px!important;letter-spacing:0!important}
 
-/* Build251: cloud sign-in layout */
+/* Build252: cloud sign-in layout */
 #cloudGate[hidden]{display:none!important}
 #cloudGate{box-sizing:border-box;padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom))!important;color:white}
 #cloudGate .cloud-panel{width:100%;max-width:440px;margin:clamp(16px,5vh,48px) auto!important}
@@ -465,9 +468,9 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 #cloudActions p{overflow-wrap:anywhere}
 </style>
 </head>
-<body><div id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:#0B5CAD;overflow:auto;padding:24px"><div class="cloud-panel"><h2>BRC Play Build251</h2><p id="cloudMessage">Firebaseに接続しています…</p><div id="cloudActions"></div><button class="primary cloud-backup" onclick="window.brcBackup()">端末データのバックアップ</button></div></div><div class="w" id="brcMain" inert>
+<body><div id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:#0B5CAD;overflow:auto;padding:24px"><div class="cloud-panel"><h2>BRC Play Build252</h2><p id="cloudMessage">Firebaseに接続しています…</p><div id="cloudActions"></div><button class="primary cloud-backup" onclick="window.brcBackup()">端末データのバックアップ</button></div></div><div class="w" id="brcMain" inert>
 <section id="home" class="screen active">
-<div class="home-title"><img src="assets/icon.png"><h1>BRC Play</h1><div class="build">Build251</div></div>
+<div class="home-title"><img src="assets/icon.png"><h1>BRC Play</h1><div class="build">Build252</div></div>
 <button class="menu-card" onclick="show('member')"><div class="menu-icon">👥</div><div class="menu-text"><b>メンバー</b><span>登録・編集・レート確認</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('carc')"><div class="menu-icon">🏰</div><div class="menu-text"><b>カルカソンヌ</b><span>対戦結果・履歴</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('rummy')"><div class="menu-icon">🎲</div><div class="menu-text"><b>ラミィキューブ</b><span>卓結果・累計ランキング</span></div><div class="menu-arrow">›</div></button>
@@ -475,7 +478,7 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 <button class="menu-card" onclick="show('tournament')"><div class="menu-icon">🏆</div><div class="menu-text"><b>大会</b><span>大会方式・組み合わせ・得点入力</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('historyPage')"><div class="menu-icon">📜</div><div class="menu-text"><b>練習会履歴</b><span>過去の練習会を確認</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('dataManage')"><div class="menu-icon">⚙️</div><div class="menu-text"><b>データ管理</b><span>バックアップ・読み込み・初期化</span></div><div class="menu-arrow">›</div></button>
-<button class="primary" onclick="window.brcAccount()">同期・端末管理</button><p id="cloudStatus" class="small"></p><div class="footer">BRC Play Build251</div>
+<button class="primary" onclick="window.brcAccount()">同期・端末管理</button><p id="cloudStatus" class="small"></p><div class="footer">BRC Play Build252</div>
 </section>
 
 <section id="carc" class="screen">
@@ -1873,7 +1876,7 @@ function exportData(){
   const backup=JSON.parse(JSON.stringify(db));
   backup.exportedAt=new Date().toISOString();
   backup.app='BRC Play';
-  backup.build='Build251';
+  backup.build='Build252';
   backup.tournamentState=tournamentState;
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);

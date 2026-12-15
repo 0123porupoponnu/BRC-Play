@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B5CAD">
-<title>BRC Play Build254</title>
+<title>BRC Play Build257</title>
 <link rel="manifest" href="manifest.json?v=252">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=252">
 <link rel="icon" type="image/png" sizes="192x192" href="brc-icon-192.png?v=252">
@@ -453,7 +453,7 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 .double-loser-tree .single-bracket-match .sb-vs{font-size:10px!important;line-height:1.2!important}
 .double-final-tree>.single-bracket-round:nth-child(2)>h4{white-space:nowrap!important;font-size:14px!important;letter-spacing:0!important}
 
-/* Build254: cloud sign-in layout */
+/* Build257: cloud sign-in layout */
 #cloudGate[hidden]{display:none!important}
 #cloudGate{box-sizing:border-box;padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom))!important;color:white}
 #cloudGate .cloud-panel{width:100%;max-width:440px;margin:clamp(16px,5vh,48px) auto!important}
@@ -480,22 +480,28 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 #cloudGate .device-heading{font-weight:bold;margin:0 0 8px}
 </style>
 </head>
-<body><div id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:#0B5CAD;overflow:auto;padding:24px"><div class="cloud-panel"><h2>BRC Play Build254</h2><p id="cloudMessage">Firebaseに接続しています…</p><div id="cloudActions"></div><button class="primary cloud-backup" onclick="window.brcBackup()">端末データのバックアップ</button></div></div><div class="w" id="brcMain" inert>
+<body><div id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:#0B5CAD;overflow:auto;padding:24px"><div class="cloud-panel"><h2>BRC Play Build257</h2><p id="cloudMessage">Firebaseに接続しています…</p><div id="cloudActions"></div><button class="primary cloud-backup" onclick="window.brcBackup()">端末データのバックアップ</button></div></div><div class="w" id="brcMain" inert>
 <section id="home" class="screen active">
-<div class="home-title"><img src="assets/icon.png"><h1>BRC Play</h1><div class="build">Build254</div></div>
+<div class="home-title"><img src="assets/icon.png"><h1>BRC Play</h1><div class="build">Build257</div></div>
 <button class="menu-card" onclick="show('member')"><div class="menu-icon">👥</div><div class="menu-text"><b>メンバー</b><span>登録・編集・レート確認</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('carc')"><div class="menu-icon">🏰</div><div class="menu-text"><b>カルカソンヌ</b><span>対戦結果・履歴</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('rummy')"><div class="menu-icon">🎲</div><div class="menu-text"><b>ラミィキューブ</b><span>卓結果・累計ランキング</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('practice')"><div class="menu-icon">🏃</div><div class="menu-text"><b>今日の練習会</b><span>今日の練習会を開く</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('tournament')"><div class="menu-icon">🏆</div><div class="menu-text"><b>大会</b><span>大会方式・組み合わせ・得点入力</span></div><div class="menu-arrow">›</div></button>
+<button class="menu-card" onclick="show('annualRates')"><div class="menu-icon">🏅</div><div class="menu-text"><b>年間ランキング</b><span>総合・カルカソンヌ・ラミィキューブ</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('historyPage')"><div class="menu-icon">📜</div><div class="menu-text"><b>練習会履歴</b><span>過去の練習会を確認</span></div><div class="menu-arrow">›</div></button>
 <button class="menu-card" onclick="show('dataManage')"><div class="menu-icon">⚙️</div><div class="menu-text"><b>データ管理</b><span>バックアップ・読み込み・初期化</span></div><div class="menu-arrow">›</div></button>
-<button class="primary" onclick="window.brcAccount()">同期・端末管理 <span id="pendingBadge" hidden></span></button><p id="cloudStatus" class="small"></p><div class="footer">BRC Play Build254</div>
+<button class="primary" onclick="window.brcAccount()">同期・端末管理 <span id="pendingBadge" hidden></span></button><p id="cloudStatus" class="small"></p><div class="footer">BRC Play Build257</div>
 </section>
 
+<section id="annualRates" class="screen">
+<div class="pagehead"><button class="back" onclick="show('home')">← ホーム</button><h1>🏅 年間ランキング</h1></div>
+<div class="card"><h2 id="annualRateYear"></h2><div id="annualRateLists"></div></div>
+<div class="back-home"><button onclick="show('home')">← ホームへ戻る</button></div>
+</section>
 <section id="carc" class="screen">
 <div class="pagehead"><button class="back" onclick="show('home')">← ホーム</button><h1>🏰 カルカソンヌ</h1></div>
-<div class="card"><h2>🏰 カルカソンヌ</h2><div class="row"><select id="playerA"></select><select id="playerB"></select></div><div class="row" style="margin-top:10px"><select id="turnA"><option>先手</option><option>後手</option></select><select id="turnB"><option>先手</option><option selected>後手</option></select></div><div class="row" style="margin-top:10px"><input id="scoreA" inputmode="numeric" placeholder="A得点"><input id="scoreB" inputmode="numeric" placeholder="B得点"></div><button class="primary" id="saveMatch">結果を登録</button><div class="small">同点なら後手勝ち・得失点差も記録</div></div>
+<div class="card"><h2>🏰 カルカソンヌ</h2><div class="row"><select id="playerA"></select><select id="playerB"></select></div><div class="row" style="margin-top:10px"><select id="turnA"><option>先手</option><option>後手</option></select><select id="turnB"><option>先手</option><option selected>後手</option></select></div><div class="row" style="margin-top:10px"><input id="scoreA" inputmode="numeric" placeholder="A得点"><input id="scoreB" inputmode="numeric" placeholder="B得点"></div><button class="primary" id="saveMatch">結果を登録</button><div id="carcResultNotice" role="status" style="color:#238552;text-align:center"></div><div class="small">同点なら後手勝ち・得失点差も記録</div></div>
 <div class="card"><details class="history-disclosure"><summary><h2>🏆 ランキング</h2></summary><div id="carcRanking"></div></details></div>
 <div class="card"><details class="history-disclosure"><summary><h2>📜 カルカソンヌ対戦履歴</h2></summary><div id="history"></div></details></div>
 <div class="back-home"><button onclick="show('home')">← ホームへ戻る</button></div>
@@ -503,7 +509,7 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 
 <section id="rummy" class="screen">
 <div class="pagehead"><button class="back" onclick="show('home')">← ホーム</button><h1>🎲 ラミィキューブ</h1></div>
-<div class="card"><h2>🎲 ラミィキューブ</h2><div class="rummy-mode"><button type="button" id="rummyMode4" class="active" onclick="setRummyPlayerCount(4)">4人戦</button><button type="button" id="rummyMode3" onclick="setRummyPlayerCount(3)">3人戦</button></div><div class="small" id="rummyInstruction" style="margin-bottom:10px">① まず名前の横の 🏆(勝者) を押してね。<br>② そのあと3人の点数を入力します。</div><div class="rummy-player-row"><select id="r1"></select><button type="button" class="winner-btn" id="winner1" onclick="setRummyWinner(0)" title="勝者">🏆</button><input id="rs1" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty1" onclick="applyRummyInputPenalty(0)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo1" onclick="undoRummyInputPenalty(0)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="rummy-player-row"><select id="r2"></select><button type="button" class="winner-btn" id="winner2" onclick="setRummyWinner(1)" title="勝者">🏆</button><input id="rs2" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty2" onclick="applyRummyInputPenalty(1)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo2" onclick="undoRummyInputPenalty(1)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="rummy-player-row"><select id="r3"></select><button type="button" class="winner-btn" id="winner3" onclick="setRummyWinner(2)" title="勝者">🏆</button><input id="rs3" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty3" onclick="applyRummyInputPenalty(2)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo3" onclick="undoRummyInputPenalty(2)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="rummy-player-row" id="rummyRow4"><select id="r4"></select><button type="button" class="winner-btn" id="winner4" onclick="setRummyWinner(3)" title="勝者">🏆</button><input id="rs4" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty4" onclick="applyRummyInputPenalty(3)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo4" onclick="undoRummyInputPenalty(3)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="small" style="margin-top:12px">⚠️ ペナルティを押すと、その人の得点から1回につき50点減点されます。保存前に何回でも追加できます。</div><button class="primary" id="saveRummy">卓結果を保存</button></div>
+<div class="card"><h2>🎲 ラミィキューブ</h2><div class="rummy-mode"><button type="button" id="rummyMode4" class="active" onclick="setRummyPlayerCount(4)">4人戦</button><button type="button" id="rummyMode3" onclick="setRummyPlayerCount(3)">3人戦</button></div><div class="small" id="rummyInstruction" style="margin-bottom:10px">① まず名前の横の 🏆(勝者) を押してね。<br>② そのあと3人の点数を入力します。</div><div class="rummy-player-row"><select id="r1"></select><button type="button" class="winner-btn" id="winner1" onclick="setRummyWinner(0)" title="勝者">🏆</button><input id="rs1" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty1" onclick="applyRummyInputPenalty(0)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo1" onclick="undoRummyInputPenalty(0)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="rummy-player-row"><select id="r2"></select><button type="button" class="winner-btn" id="winner2" onclick="setRummyWinner(1)" title="勝者">🏆</button><input id="rs2" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty2" onclick="applyRummyInputPenalty(1)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo2" onclick="undoRummyInputPenalty(1)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="rummy-player-row"><select id="r3"></select><button type="button" class="winner-btn" id="winner3" onclick="setRummyWinner(2)" title="勝者">🏆</button><input id="rs3" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty3" onclick="applyRummyInputPenalty(2)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo3" onclick="undoRummyInputPenalty(2)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="rummy-player-row" id="rummyRow4"><select id="r4"></select><button type="button" class="winner-btn" id="winner4" onclick="setRummyWinner(3)" title="勝者">🏆</button><input id="rs4" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="点数"><div class="rummy-penalty-wrap"><button type="button" class="iconbtn rummy-penalty-btn" id="penalty4" onclick="applyRummyInputPenalty(3)" title="⚠️ ペナルティ">⚠️</button><button type="button" class="iconbtn rummy-penalty-undo" id="penaltyUndo4" onclick="undoRummyInputPenalty(3)" title="直前のペナルティを取り消す">↩️</button></div></div><div class="small" style="margin-top:12px">⚠️ ペナルティを押すと、その人の得点から1回につき50点減点されます。保存前に何回でも追加できます。</div><button class="primary" id="saveRummy">卓結果を保存</button><div id="rummyResultNotice" role="status" style="color:#238552;text-align:center"></div></div>
 <div class="card"><details class="history-disclosure"><summary><h2>🏆 ランキング</h2></summary><div id="ranking"></div></details></div>
 <div class="card"><details class="history-disclosure"><summary><h2>📜 ラミィ対戦履歴</h2></summary><div id="rummyHistory"></div></details></div>
 <div class="back-home"><button onclick="show('home')">← ホームへ戻る</button></div>
@@ -575,7 +581,7 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 <div class="card">
 <h2>🏁 練習会終了</h2>
 <div class="small">今日のラミィキューブランキングを確定して、レーティングを更新します。</div>
-<button class="primary" id="finishPracticeBtn">練習会終了</button>
+<button class="primary" id="finishPracticeBtn" hidden>練習会終了</button>
 <div id="practiceFinishStatus" class="small"></div>
 </div>
 
@@ -634,8 +640,71 @@ button{padding:12px 16px;border:0;border-radius:14px;font-weight:700;font-size:1
 const KEY='brc-play-v033';
 function brcSet(k,v){localStorage.setItem(k,v);window.brcChanged?.()}
 function brcRemove(k){localStorage.removeItem(k);window.brcChanged?.()}
+// Keep administrator-owned data in a separately protected Firestore field.
+function splitCloudState(raw){
+  const snapshot=JSON.parse(raw);
+  const rateFields=['rummyMu','rummySigma','rummyGames','rummyRateHistory'];
+  const practice={flags:snapshot.flags||{},history:snapshot.data.practiceHistory||[],rates:{}};
+  delete snapshot.flags;
+  delete snapshot.data.practiceHistory;
+  for(const member of snapshot.data.members){
+    const rate=Object.fromEntries(rateFields.filter(key=>Object.hasOwn(member,key)).map(key=>[key,member[key]]));
+    if(hasPracticeRate(member)){
+      Object.defineProperty(practice.rates,member.name,{value:rate,enumerable:true,configurable:true});
+    }
+    for(const key of rateFields)delete member[key];
+  }
+  const payload=JSON.stringify(snapshot);
+  const practiceState=JSON.stringify(practice);
+  if(new TextEncoder().encode(payload).length+new TextEncoder().encode(practiceState).length>950000){
+    throw Error('共有データの容量上限に近づきました');
+  }
+  return {payload,practiceState};
+}
+
+function hasPracticeRate(member){
+  return !!(member.rummyRateHistory?.length||member.rummyGames||
+    (Number.isFinite(member.rummyMu)&&member.rummyMu!==25)||
+    (Number.isFinite(member.rummySigma)&&member.rummySigma!==25/3));
+}
+
+function joinCloudState(data){
+  const snapshot=JSON.parse(data.payload);
+  const practice=JSON.parse(data.practiceState);
+  if(!Array.isArray(practice.history)||!practice.rates||!practice.flags)throw Error('練習会の共有データ形式が不正です');
+  snapshot.flags=practice.flags;
+  snapshot.data.practiceHistory=practice.history;
+  for(const member of snapshot.data.members){
+    const rate=Object.hasOwn(practice.rates,member.name)?practice.rates[member.name]:{};
+    for(const key of ['rummyMu','rummySigma','rummyGames','rummyRateHistory']){
+      delete member[key];
+      if(Object.hasOwn(rate,key))member[key]=rate[key];
+    }
+  }
+  return JSON.stringify(snapshot);
+}
+
+function canEditConfirmedPractice(date){
+  if(window.brcIsAdmin===true||!date)return true;
+  if(!db.practiceHistory.some(h=>h.date===date)&&localStorage.getItem('brc-practice-finished-'+date)!=='1')return true;
+  alert('確定済みの練習会の結果は管理者が変更できます。');
+  return false;
+}
+
+function canChangePracticeMember(member){
+  if(window.brcIsAdmin===true)return true;
+  const name=member.name;
+  if(!hasPracticeRate(member)&&!db.practiceHistory.some(h=>
+    (h.carcResults||[]).some(r=>[r.p1,r.p2,r.a,r.b,r.winner].includes(name))||
+    [...(h.carcRanking||[]),...(h.rummyRanking||[])].some(r=>r.name===name)||
+    (h.rummyResults||[]).some(g=>(g.players||[]).some(p=>p.name===name))
+  ))return true;
+  alert('確定済みの練習会に関わるメンバーの編集は管理者が行えます。');
+  return false;
+}
+
 function brcSnapshot(){const flags={};Object.keys(localStorage).filter(k=>k.startsWith('brc-practice-finished-')).forEach(k=>flags[k]=localStorage.getItem(k));return JSON.stringify({data:JSON.parse(localStorage.getItem(KEY)||'{"members":[],"history":[],"rummy":[],"practiceHistory":[]}'),tournament:JSON.parse(localStorage.getItem('brc-tournament-current')||'null'),flags})}
-function brcApply(raw){const x=JSON.parse(raw);if(!Array.isArray(x.data.members)||!Array.isArray(x.data.history)||!Array.isArray(x.data.rummy))throw Error('共有データ形式が不正です');localStorage.setItem(KEY,JSON.stringify(x.data));if(x.tournament)localStorage.setItem('brc-tournament-current',JSON.stringify(x.tournament));else localStorage.removeItem('brc-tournament-current');Object.keys(localStorage).filter(k=>k.startsWith('brc-practice-finished-')).forEach(k=>localStorage.removeItem(k));Object.entries(x.flags||{}).filter(([k])=>k.startsWith('brc-practice-finished-')).forEach(([k,v])=>localStorage.setItem(k,v));db=x.data;db.practiceHistory ||= [];db.members.forEach(m=>m.rummyRateHistory ||= []);loadTournament();detailMemberIndex=null;selectedTournamentEntry=null;show('home')}
+function brcApply(raw){const x=JSON.parse(raw);if(!Array.isArray(x.data.members)||!Array.isArray(x.data.history)||!Array.isArray(x.data.rummy))throw Error('共有データ形式が不正です');localStorage.setItem(KEY,JSON.stringify(x.data));if(x.tournament)localStorage.setItem('brc-tournament-current',JSON.stringify(x.tournament));else localStorage.removeItem('brc-tournament-current');Object.keys(localStorage).filter(k=>k.startsWith('brc-practice-finished-')).forEach(k=>localStorage.removeItem(k));Object.entries(x.flags||{}).filter(([k])=>k.startsWith('brc-practice-finished-')).forEach(([k,v])=>localStorage.setItem(k,v));db=x.data;db.practiceHistory ||= [];db.members.forEach(m=>m.rummyRateHistory ||= []);loadTournament();detailMemberIndex=null;selectedTournamentEntry=null;const active=document.querySelector('.screen.active')?.id;if(active==='carc'||active==='rummy'){render()}else{show('home')}}
 window.brcBackup=function(){const x=JSON.parse(brcSnapshot());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...x.data,tournamentState:x.tournament,practiceFinishedFlags:x.flags},null,2)],{type:'application/json'}));a.download='BRC-Play-local-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 
 const $=id=>document.getElementById(id);
@@ -643,26 +712,355 @@ let db=JSON.parse(localStorage.getItem(KEY)||'{"members":[],"history":[],"rummy"
 if(!db.members)db.members=[];if(!db.history)db.history=[];if(!db.rummy)db.rummy=[];if(!db.practiceHistory)db.practiceHistory=[];
 db.members.forEach(m=>{if(!Array.isArray(m.rummyRateHistory))m.rummyRateHistory=[]});
 const save=()=>brcSet(KEY,JSON.stringify(db));
+function nextOverallOrder(){
+  db.overallOrder=(db.overallOrder||0)+1;
+  return db.overallOrder;
+}
+
+function overallRatings(year){
+  const games=[];
+  for(const h of [...db.history,...Object.values(db.overallTournament||{})]){
+    if(h.overallOrder&&String(h.date).startsWith(year+'-')){
+      games.push({order:h.overallOrder,winner:h.winner,losers:[h.winner===h.a?h.b:h.a],k:32});
+    }
+  }
+  for(const g of db.rummy){
+    if(g.overallOrder&&String(g.date).startsWith(year+'-')){
+      games.push({order:g.overallOrder,winner:g.winner,losers:g.players.map(p=>p.name).filter(n=>n!==g.winner),k:12});
+    }
+  }
+  const rates=new Map();
+  for(const {winner,losers,k} of games.sort((a,b)=>a.order-b.order)){
+    const before=rates.get(winner)??1000;
+    let gain=0;
+    for(const loser of losers){
+      const opponent=rates.get(loser)??1000;
+      const delta=k*(1-1/(1+10**((opponent-before)/400)));
+      rates.set(loser,opponent-delta);
+      gain+=delta;
+    }
+    rates.set(winner,before+gain);
+  }
+  return rates;
+}
+
+function renderAnnualRates(){
+  const year=todayKey().slice(0,4);
+  const overall=overallRatings(year);
+  $('annualRateYear').textContent=year+'年';
+  const categories=[
+    ['BRC総合レート',m=>overall.get(m.name)??1000],
+    ['カルカソンヌ レート',m=>m.carc||1000],
+    ['ラミィキューブ レート',rummyRate]
+  ];
+  $('annualRateLists').innerHTML=categories.map(([title,value])=>{
+    const rows=db.members.map(m=>({name:m.name,rate:value(m)})).sort((a,b)=>b.rate-a.rate);
+    let rank=0;
+    return '<h3>'+title+'</h3>'+rows.map((row,i)=>{
+      if(i===0||row.rate!==rows[i-1].rate)rank=i+1;
+      return `<div class="rank"><div class="rank-left"><div class="rank-number">${rank}位</div><b>${escapeHTML(row.name)}</b></div><div class="rank-score">${Math.round(row.rate)}</div></div>`;
+    }).join('');
+  }).join('');
+}
+
+function renameMember(member,name){
+  const old=member.name;
+  if(old===name||!canChangePracticeMember(member))return;
+  const oldCarc=[...db.history,...Object.values(db.overallTournament||{})];
+  if(oldCarc.some(h=>[h.a,h.b,h.p1,h.p2].includes(name))||
+     db.rummy.some(g=>(Array.isArray(g)?g:g.players||[]).some(p=>p.name===name))||
+     tournamentState?.participants.includes(name)){
+    alert('その名前の対戦記録が残っています。別の表示名を入力してね。');
+    return;
+  }
+  // Only fields that reference players, with explicit handling for name-keyed losses.
+  const rename=(row,keys)=>{
+    for(const key of keys)if(row[key]===old)row[key]=name;
+  };
+  const match=row=>rename(row,['a','b','p1','p2','winner']);
+  const players=game=>(Array.isArray(game)?game:game.players||[]).forEach(p=>rename(p,['name']));
+  db.history.forEach(match);
+  db.rummy.forEach(g=>{rename(g,['winner']);players(g)});
+  Object.values(db.overallTournament||{}).forEach(match);
+  for(const h of db.practiceHistory){
+    (h.carcResults||[]).forEach(match);
+    (h.rummyResults||[]).forEach(players);
+    for(const row of [...(h.carcRanking||[]),...(h.rummyRanking||[])])rename(row,['name']);
+  }
+  const t=tournamentState;
+  if(t){
+    rename(t,['champion']);
+    t.participants=t.participants.map(n=>n===old?name:n);
+    for(const g of t.groups||[]){
+      g.members=g.members.map(n=>n===old?name:n);
+      g.matches.forEach(match);
+    }
+    for(const key of ['matches','rounds','winnersRounds','losersRounds','finals','finalsRounds','doubleFinals','matchHistory']){
+      (t[key]||[]).flat().forEach(match);
+    }
+    Object.values(t.doubleLoserResults||{}).forEach(match);
+    (t.qualifiers||[]).forEach(row=>rename(row,['name']));
+    if(t.losses&&Object.hasOwn(t.losses,old)){
+      Object.defineProperty(t.losses,name,{value:t.losses[old],enumerable:true,configurable:true,writable:true});
+      delete t.losses[old];
+    }
+    localStorage.setItem('brc-tournament-current',JSON.stringify(t));
+  }
+  for(const id of ['playerA','playerB','r1','r2','r3','r4']){
+    const option=$(id).selectedOptions[0];
+    if(option?.textContent===old)option.textContent=name;
+  }
+  member.name=name;
+  save();
+  render();
+}
+
+function carcReplayStart(rows){
+  const before=new Map();
+  for(const h of rows){
+    if(!before.has(h.a)&&Number.isFinite(h.ra1))before.set(h.a,h.ra1);
+    if(!before.has(h.b)&&Number.isFinite(h.rb1))before.set(h.b,h.rb1);
+  }
+  return before;
+}
+
+function replayCarc(index,rates){
+  for(const h of db.history.slice(index)){
+    const {a,b,winner}=h;
+    if(!a||!b||(winner!==a&&winner!==b))continue;
+    h.ra1=rates.get(a)??1000;
+    h.rb1=rates.get(b)??1000;
+    h.ra2=elo(h.ra1||1000,h.rb1||1000,Number(winner===a));
+    h.rb2=elo(h.rb1||1000,h.ra1||1000,Number(winner===b));
+    rates.set(a,h.ra2);
+    rates.set(b,h.rb2);
+  }
+  for(const m of db.members)if(rates.has(m.name))m.carc=rates.get(m.name);
+}
+
+function promptScore(label,score){
+  const input=prompt(label,String(score));
+  if(input===null)return null;
+  const value=Number(input.trim());
+  if(input.trim()&&Number.isSafeInteger(value))return value;
+  alert('得点を整数で入力してね');
+  return null;
+}
+
+function editHistory(index){
+  const h=db.history[index];
+  if(!h||activeGroupMatch(h)||!canEditConfirmedPractice(h.date))return;
+  const scoreA=promptScore(h.a+'の得点',h.scoreA);
+  if(scoreA===null)return;
+  const scoreB=promptScore(h.b+'の得点',h.scoreB);
+  if(scoreB===null)return;
+  const aTurn=prompt(h.a+'の手番（先手・後手）',h.aTurn||'先手');
+  if(aTurn===null)return;
+  if(aTurn!=='先手'&&aTurn!=='後手'){alert('先手または後手を入力してね');return;}
+  const rates=carcReplayStart(db.history.slice(index));
+  const bTurn=aTurn==='先手'?'後手':'先手';
+  const aWon=scoreA>scoreB||(scoreA===scoreB&&aTurn==='後手');
+  const diff=scoreA-scoreB;
+  Object.assign(h,{scoreA,scoreB,aTurn,bTurn,winner:aWon?h.a:h.b,wTurn:aWon?aTurn:bTurn,
+    diffText:diff?`A ${diff>0?'+':''}${diff} / B ${diff<0?'+':''}${-diff}`:'±0'});
+  replayCarc(index,rates);
+  refreshPracticeArchive(h.date);
+  save();
+  render();
+}
+
+function editRummy(index){
+  const game=db.rummy[index];
+  if(!game)return;
+  if(!canEditConfirmedPractice(game.date))return;
+  const original=Array.isArray(game)?game:game.players;
+  const choices=original.map((p,i)=>`${i+1}. ${p.name}`).join('\n');
+  const choice=prompt('勝者の番号を入力してね\n'+choices,String(original.findIndex(p=>p.name===(game.winner||original[0].name))+1));
+  if(choice===null)return;
+  const winner=original[Number(choice)-1]?.name;
+  if(!winner){alert('勝者の番号を確認してね');return;}
+  const players=[];
+  for(const p of original){
+    const score=promptScore(p.name+'の確定得点（ペナルティ反映後）',p.score);
+    if(score===null)return;
+    players.push({...p,score});
+  }
+  players.sort((a,b)=>b.score-a.score);
+  if(Array.isArray(game))db.rummy[index]=players;
+  else Object.assign(game,{players,winner});
+  replayFinishedRummy(game.date);
+  refreshPracticeArchive(game.date);
+  save();
+  render();
+}
+
+function refreshPracticeArchive(date){
+  if(window.brcIsAdmin!==true||!date||!db.practiceHistory.some(h=>h.date===date))return;
+  saveTodayPracticeHistory(date,true);
+}
+
+function replayFinishedRummy(date){
+  if(!date||!db.practiceHistory.some(h=>h.date===date))return;
+  const dates=db.practiceHistory.map(h=>h.date).filter(d=>d>=date).sort();
+  for(const m of db.members){
+    const history=m.rummyRateHistory||[];
+    const removed=history.filter(h=>h.date>=date);
+    if(!removed.length)continue;
+    const first=removed[0];
+    m.rummyMu=first.beforeMu??(m.rummyMu-removed.reduce((sum,h)=>sum+Number(h.delta||0),0)/40);
+    m.rummyGames=first.beforeGames??Math.max(0,m.rummyGames-removed.length);
+    m.rummyRateHistory=history.filter(h=>h.date<date);
+  }
+  for(const day of dates)updateRummyTrueSkill(getTodayRummyRanking(day),day);
+}
+
+function markTournamentResult(match,wasDone){
+  if(!wasDone&&!match.overallOrder){
+    match.overallOrder=nextOverallOrder();
+    match.overallDate=todayKey();
+  }
+}
+
+function tournamentRateMatches(t){
+  if(!t)return [];
+  if(t.mode==='groups')return [
+    ...(t.groups||[]).flatMap(g=>g.matches),
+    ...(t.finalsRounds||[t.finals||[]]).flat()
+  ];
+  if(t.mode==='double')return [
+    ...(t.winnersRounds||t.rounds||[t.matches||[]]).flat(),
+    ...doubleLoserBracket(t).flat(),
+    ...validDoubleFinals(t)
+  ];
+  return (t.rounds||[t.matches||[]]).flat();
+}
+
+function validDoubleFinals(t){
+  const {winner,loser}=doubleBracketChampions(t);
+  const first=t.doubleFinals?.[0];
+  if(!first||!winner||!loser||first.a!==winner||first.b!==loser)return [];
+  return first.done&&first.winner===first.b?t.doubleFinals:[first];
+}
+
+function activeGroupMatch(h){
+  if(!h?.tournament||!h.overallOrder||tournamentState?.mode!=='groups')return null;
+  for(const [groupIndex,group] of tournamentState.groups.entries()){
+    const index=group.matches.findIndex(m=>m.overallOrder===h.overallOrder);
+    if(index>=0)return {groupIndex,index};
+  }
+  return null;
+}
+
+function syncTournamentRatings(previous,current){
+  const live=tournamentRateMatches(current).filter(m=>m.done&&m.overallOrder);
+  const orders=new Set(live.map(m=>m.overallOrder));
+  const invalid=tournamentRateMatches(previous).filter(m=>m.done&&m.overallOrder&&!orders.has(m.overallOrder));
+  const ledger=db.overallTournament||={};
+  const remove=new Set(invalid.map(m=>m.overallOrder));
+  for(const order of remove)delete ledger[order];
+  const changedDates=new Set();
+  let replayIndex=db.history.findIndex(h=>remove.has(h.overallOrder));
+  for(const m of live){
+    const i=db.history.findIndex(h=>h.overallOrder===m.overallOrder);
+    if(i<0){
+      if(!m.overallInHistory)ledger[m.overallOrder]={overallOrder:m.overallOrder,date:m.overallDate,a:m.a,b:m.b,winner:m.winner};
+    }else if(db.history[i].winner!==m.winner||db.history[i].scoreA!==m.scoreA||db.history[i].scoreB!==m.scoreB||db.history[i].aTurn!==m.turnA){
+      replayIndex=replayIndex<0?i:Math.min(i,replayIndex);
+    }
+  }
+  const rates=replayIndex<0?null:carcReplayStart(db.history.slice(replayIndex));
+  for(const m of live){
+    const h=db.history.find(row=>row.overallOrder===m.overallOrder);
+    if(!h)continue;
+    if(h.winner===m.winner&&h.scoreA===m.scoreA&&h.scoreB===m.scoreB&&h.aTurn===m.turnA)continue;
+    const bTurn=m.turnA==='先手'?'後手':'先手';
+    const diff=m.scoreA-m.scoreB;
+    Object.assign(h,{winner:m.winner,scoreA:m.scoreA,scoreB:m.scoreB,aTurn:m.turnA,bTurn,wTurn:m.winner===m.a?m.turnA:bTurn,
+      diffText:diff?`A ${diff>0?'+':''}${diff} / B ${diff<0?'+':''}${-diff}`:'±0'});
+    changedDates.add(h.date);
+  }
+  if(remove.size){
+    db.history=db.history.filter(h=>{
+      if(!remove.has(h.overallOrder))return true;
+      changedDates.add(h.date);
+      return false;
+    });
+  }
+  if(rates)replayCarc(replayIndex,rates);
+  for(const date of changedDates)refreshPracticeArchive(date);
+}
+
+function deleteTournamentResult(kind,roundIndex,index){
+  const t=tournamentState;
+  if(!t)return;
+  const rounds=kind==='final'?(t.finalsRounds||[t.finals]):
+    kind==='double'?(t.winnersRounds||t.rounds):
+    kind==='group'?null:t.rounds;
+  const match=kind==='group'?t.groups[roundIndex]?.matches[index]:
+    kind==='loser'?t.doubleLoserResults?.[index]:
+    kind==='doubleFinal'?t.doubleFinals?.[index]:rounds?.[roundIndex]?.[index];
+  if(!match?.done||match.bye)return;
+  if(!confirm('この大会結果を削除しますか？ 後続の対戦が無効になる場合があります。'))return;
+  Object.assign(match,{done:false,winner:null,scoreA:'',scoreB:''});
+  delete match.overallOrder;
+  delete match.overallDate;
+  delete match.overallInHistory;
+  t.completed=false;
+  t.champion=null;
+  if(kind==='swiss'){
+    t.rounds=t.rounds.slice(0,roundIndex+1);
+    t.round=t.rounds.length;
+    t.matches=t.rounds[roundIndex].map(m=>({...m}));
+    refreshTournamentMatchHistory(t,kind);
+  }else if(kind==='single'||kind==='double'){
+    rebuildBracketAfterWinnerEdit(kind,roundIndex);
+  }else if(kind==='final'){
+    t.finalsRounds=rounds.slice(0,roundIndex+1);
+    t.finals=t.finalsRounds[roundIndex].map(m=>({...m}));
+    t.round=t.finalsRounds.length;
+  }else if(kind==='group'){
+    t.matchHistory=(t.matchHistory||[]).filter(x=>x.stage!==match.stage||x.a!==match.a||x.b!==match.b);
+    t.qualifiersConfirmed=false;t.qualifiers=[];t.finals=[];t.finalsRounds=[];t.showFinals=false;
+  }else if(kind==='doubleFinal'){
+    t.doubleFinals=t.doubleFinals.slice(0,index+1);
+  }else{
+    for(const row of doubleLoserBracket(t).flat())if(!row.done)delete t.doubleLoserResults[row.key];
+  }
+  if(t.mode==='double'&&!validDoubleFinals(t).length)t.doubleFinals=[];
+  selectedTournamentEntry=null;
+  selectedSingleMatchIndex=null;
+  selectedSingleRoundIndex=null;
+  saveTournament();
+  render();
+}
+
+function tournamentDeleteButton(kind,round,index){
+  return `<button type="button" class="iconbtn del" aria-label="大会結果を削除" onclick='deleteTournamentResult(${JSON.stringify(kind)},${round},${JSON.stringify(index)})'>🗑️</button>`;
+}
+
 const elo=(r1,r2,s)=>Math.max(0,Math.round(r1+32*(s-(1/(1+Math.pow(10,(r2-r1)/400))))));
 let detailMemberIndex=null,detailGame='carc',practiceDetailDate=null,syncingTurns=false,rummyWinnerIndex=null,rummyBaseScores=['','','',''],rummyPenaltyCounts=[0,0,0,0],rummyPlayerCount=4;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const target=$(id);if(target)target.classList.add('active');window.scrollTo(0,0);render();if(id==='tournamentMemberSelect')renderTournamentMembers();}
 function renderMembers(){
 $('members').innerHTML='';
+const overall=overallRatings(todayKey().slice(0,4));
 db.members.forEach((m,i)=>{
 const row=document.createElement('div');row.className='member';
 const info=document.createElement('div');info.className='member-info';
 const total=db.rummy.reduce((sum,g)=>{const players=Array.isArray(g)?g:(g.players||[]);const p=players.find(x=>x.name===m.name);return sum+(p?Number(p.score||0):0)},0);
-info.innerHTML=`<b>${escapeHTML(m.name)}</b><div class="small">カルカソンヌ レート ${m.carc||1000}</div><div class="small">ラミィ レート ${rummyRate(m)}</div><div class="small">ラミィ累計 ${total}点</div>`;
+info.innerHTML=`<b>${escapeHTML(m.name)}</b><div class="small">カルカソンヌ レート ${m.carc||1000}</div><div class="small">ラミィ レート ${rummyRate(m)}</div><div class="small">BRC総合レート ${Math.round(overall.get(m.name)??1000)}</div><div class="small">ラミィ累計 ${total}点</div>`;
 info.onclick=()=>openMember(i);row.append(info);
 const box=document.createElement('div');box.className='member-buttons';
-const e=document.createElement('button');e.className='iconbtn edit';e.textContent='✏️';e.onclick=ev=>{ev.stopPropagation();const v=prompt('表示名を変更',m.name);if(v&&v.trim()){if(db.members.some((x,j)=>j!==i&&x.name===v.trim())){alert('同じ名前があります');return}m.name=v.trim();save();render()}};
-const d=document.createElement('button');d.className='iconbtn del';d.textContent='🗑️';d.onclick=ev=>{ev.stopPropagation();if(confirm(m.name+' を削除しますか？')){db.members.splice(i,1);save();render()}};
+const e=document.createElement('button');e.className='iconbtn edit';e.textContent='✏️';e.onclick=ev=>{ev.stopPropagation();const v=prompt('表示名を変更',m.name);if(v&&v.trim()){if(db.members.some((x,j)=>j!==i&&x.name===v.trim())){alert('同じ名前があります');return}renameMember(m,v.trim())}};
+const d=document.createElement('button');d.className='iconbtn del';d.textContent='🗑️';d.onclick=ev=>{ev.stopPropagation();if(canChangePracticeMember(m)&&confirm(m.name+' を削除しますか？')){db.members.splice(i,1);save();render()}};
 box.append(e,d);row.append(box);$('members').append(row);
 });
 }
-function renderSelects(){const opts=db.members.map((m,i)=>`<option value="${i}">${escapeHTML(m.name)}</option>`).join('');$('playerA').innerHTML=opts;$('playerB').innerHTML=opts;['r1','r2','r3','r4'].forEach(id=>$(id).innerHTML=opts)}
-function historyHTML(){if(!db.history.length)return '<div class="small">まだ対戦記録はありません</div>';return db.history.slice(-100).reverse().map((h,i)=>{const index=db.history.length-1-i;const aWon=h.winner===h.a;const winnerName=aWon?h.a:h.b;const loserName=aWon?h.b:h.a;const winnerTurn=h.wTurn|| (aWon?h.aTurn:h.bTurn)||'';const winnerScore=aWon?Number(h.scoreA):Number(h.scoreB);const loserScore=aWon?Number(h.scoreB):Number(h.scoreA);const diff=Math.abs(winnerScore-loserScore);const winnerRate=aWon?`${h.ra1}→${h.ra2}`:`${h.rb1}→${h.rb2}`;const loserRate=aWon?`${h.rb1}→${h.rb2}`:`${h.ra1}→${h.ra2}`;return `<div class="history"><div class="history-head"><div class="history-body"><div><b>🏆 ${escapeHTML(winnerName)}（${escapeHTML(winnerTurn)}）－${escapeHTML(loserName)}</b></div><div>${winnerScore}－${loserScore}　得失点差 ${diff}</div><div class="small">${escapeHTML(winnerName)} ${winnerRate} / ${escapeHTML(loserName)} ${loserRate}</div></div><button class="iconbtn del" onclick="deleteHistory(${index})">🗑️</button></div></div>`}).join('')}
-function rummyHistoryHTML(){if(!db.rummy.length)return '<div class="small">まだラミィの記録はありません</div>';return db.rummy.slice(-100).reverse().map((game,i)=>{const index=db.rummy.length-1-i;const players=Array.isArray(game)?game:(game.players||[]);const rows=players.map((p,j)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><span>${j+1}位 <b>${escapeHTML(p.name)}</b> ${p.score}点</span></div>`).join('');return `<div class="history"><div class="history-head"><div class="history-body">${rows}</div><button class="iconbtn del" onclick="deleteRummy(${index})">🗑️</button></div></div>`}).join('')}
+function renderSelects(){const opts=db.members.map((m,i)=>`<option value="${i}">${escapeHTML(m.name)}</option>`).join('');for(const id of ['playerA','playerB','r1','r2','r3','r4']){const el=$(id),old=el.selectedOptions[0]?.textContent;el.innerHTML='<option value="">名前を選択</option>'+opts;const index=db.members.findIndex(m=>m.name===old);el.value=index>=0?String(index):'';}}
+function resultNotice(id){const el=$(id);el.textContent='結果を登録しました';clearTimeout(el.noticeTimer);el.noticeTimer=setTimeout(()=>el.textContent='',2500);}
+
+function historyHTML(){if(!db.history.length)return '<div class="small">まだ対戦記録はありません</div>';return db.history.slice(-100).reverse().map((h,i)=>{const index=db.history.length-1-i;const aWon=h.winner===h.a;const winnerName=aWon?h.a:h.b;const loserName=aWon?h.b:h.a;const winnerTurn=h.wTurn|| (aWon?h.aTurn:h.bTurn)||'';const winnerScore=aWon?Number(h.scoreA):Number(h.scoreB);const loserScore=aWon?Number(h.scoreB):Number(h.scoreA);const diff=Math.abs(winnerScore-loserScore);const winnerRate=aWon?`${h.ra1}→${h.ra2}`:`${h.rb1}→${h.rb2}`;const loserRate=aWon?`${h.rb1}→${h.rb2}`:`${h.ra1}→${h.ra2}`;return `<div class="history"><div class="history-head"><div class="history-body"><div><b>🏆 ${escapeHTML(winnerName)}（${escapeHTML(winnerTurn)}）－${escapeHTML(loserName)}</b></div><div>${winnerScore}－${loserScore}　得失点差 ${diff}</div><div class="small">${escapeHTML(winnerName)} ${winnerRate} / ${escapeHTML(loserName)} ${loserRate}</div></div>${activeGroupMatch(h)?'':`<button class="iconbtn edit" aria-label="結果を訂正" onclick="editHistory(${index})">✏️</button>`}<button class="iconbtn del" onclick="deleteHistory(${index})">🗑️</button></div></div>`}).join('')}
+function rummyHistoryHTML(){if(!db.rummy.length)return '<div class="small">まだラミィの記録はありません</div>';return db.rummy.slice(-100).reverse().map((game,i)=>{const index=db.rummy.length-1-i;const players=Array.isArray(game)?game:(game.players||[]);const rows=players.map((p,j)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><span>${j+1}位 <b>${escapeHTML(p.name)}</b> ${p.score}点</span></div>`).join('');return `<div class="history"><div class="history-head"><div class="history-body">${rows}</div><button class="iconbtn edit" aria-label="卓結果を訂正" onclick="editRummy(${index})">✏️</button><button class="iconbtn del" onclick="deleteRummy(${index})">🗑️</button></div></div>`}).join('')}
 function renderRanking(){const totals={};db.members.forEach(m=>totals[m.name]=0);db.rummy.forEach(game=>{const players=Array.isArray(game)?game:(game.players||[]);players.forEach(p=>totals[p.name]=(totals[p.name]||0)+Number(p.score||0))});const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]);if(!sorted.length){$('ranking').innerHTML='<div class="small">まだラミィの記録はありません</div>';return}let lastScore=null,rank=0;$('ranking').innerHTML=sorted.map((e,i)=>{if(lastScore!==e[1]){rank=i+1;lastScore=e[1]}return `<div class="rank"><div class="rank-left"><div class="rank-number">${rank}位</div><b>${escapeHTML(e[0])}</b></div><div class="rank-score">${e[1]}点</div></div>`}).join('')}
 function renderCarcRanking(){const sorted=db.members.slice().sort((a,b)=>(b.carc||1000)-(a.carc||1000));if(!sorted.length){$('carcRanking').innerHTML='<div class="small">まだメンバーがいません</div>';return}let last=null,rank=0;$('carcRanking').innerHTML=sorted.map((m,i)=>{const r=m.carc||1000;if(last!==r){rank=i+1;last=r}return `<div class="rank"><div class="rank-left"><div class="rank-number">${rank}位</div><b>${escapeHTML(m.name)}</b></div><div class="rank-score">${r}</div></div>`}).join('')}
 function renderPracticeHistory(){
@@ -742,9 +1140,9 @@ function renderPracticeDetail(){
 
 
 function renderHistoryPage(){renderPracticeHistory();renderPracticeDetail()}
-function render(){renderMembers();renderSelects();$('history').innerHTML=historyHTML();renderRanking();renderCarcRanking();$('rummyHistory').innerHTML=rummyHistoryHTML();renderHistoryPage();renderPracticeDate();renderPracticeSummary();renderPracticeCarcResults();renderPracticeCarcRanking();renderPracticeRummyResults();renderPracticeRummyRanking();renderPracticeFinishStatus();renderTournamentBoard();if(detailMemberIndex!==null&&db.members[detailMemberIndex])renderMemberDetail()}
-function deleteHistory(index){if(!confirm('この対戦履歴を削除しますか？'))return;db.history.splice(index,1);save();render()}
-function deleteRummy(index){if(!confirm('このラミィの卓結果を削除しますか？'))return;db.rummy.splice(index,1);save();render()}
+function render(){renderMembers();if($('annualRates').classList.contains('active'))renderAnnualRates();renderSelects();$('history').innerHTML=historyHTML();renderRanking();renderCarcRanking();$('rummyHistory').innerHTML=rummyHistoryHTML();renderHistoryPage();renderPracticeDate();renderPracticeSummary();renderPracticeCarcResults();renderPracticeCarcRanking();renderPracticeRummyResults();renderPracticeRummyRanking();renderPracticeFinishStatus();renderTournamentBoard();if(detailMemberIndex!==null&&db.members[detailMemberIndex])renderMemberDetail()}
+function deleteHistory(index){if(!canEditConfirmedPractice(db.history[index]?.date))return;const active=activeGroupMatch(db.history[index]);if(active){deleteTournamentResult('group',active.groupIndex,active.index);return;}if(!confirm('この対戦履歴を削除しますか？'))return;const date=db.history[index]?.date;const rates=carcReplayStart(db.history.slice(index));db.history.splice(index,1);replayCarc(index,rates);refreshPracticeArchive(date);save();render()}
+function deleteRummy(index){if(!canEditConfirmedPractice(db.rummy[index]?.date))return;if(!confirm('このラミィの卓結果を削除しますか？'))return;const date=db.rummy[index]?.date;db.rummy.splice(index,1);replayFinishedRummy(date);refreshPracticeArchive(date);save();render()}
 function openMember(index){detailMemberIndex=index;detailGame='carc';show('memberDetail')}
 function setDetailGame(game){detailGame=game;renderMemberDetail();window.scrollTo(0,0)}
 function renderMemberDetail(){if(detailMemberIndex===null||!db.members[detailMemberIndex])return;const m=db.members[detailMemberIndex];$('detailName').textContent='👤 '+m.name;$('detailCarcBtn').classList.toggle('active',detailGame==='carc');$('detailRummyBtn').classList.toggle('active',detailGame==='rummy');detailGame==='carc'?renderMemberCarcDetail(m):renderMemberRummyDetail(m)}
@@ -762,7 +1160,7 @@ function renderRummyRateHistory(m){
 
 function renderMemberRummyDetail(m){const games=db.rummy.filter(g=>{const players=Array.isArray(g)?g:(g.players||[]);return players.some(p=>p.name===m.name)});let total=0,wins=0;games.forEach(g=>{const players=Array.isArray(g)?g:(g.players||[]);const p=players.find(x=>x.name===m.name);if(p)total+=Number(p.score||0);if(players.length&&players[0].name===m.name)wins++});const rate=games.length?((wins/games.length)*100).toFixed(1):'0.0';const hist=games.slice().reverse().map((g,i)=>{const players=Array.isArray(g)?g:(g.players||[]);const me=players.find(p=>p.name===m.name);const rank=players.findIndex(p=>p.name===m.name)+1;const others=players.filter(p=>p.name!==m.name).map(p=>`${escapeHTML(p.name)} ${p.score}点`).join(' / ');return `<div class="history"><div class="history-head"><div class="history-body"><span class="${rank===1?'win':'loss'}">${rank===1?'○ 1位':'・ '+rank+'位'}</span>　<b>${me?me.score:0}点</b><br><span class="small">${others}</span></div></div></div>`}).join('')||'<div class="small">まだ対戦履歴はありません</div>';$('memberDetailContent').innerHTML=`<div class="card"><h2>🎲 ラミィキューブ</h2><div class="stat-grid"><div class="stat">現在レート<b>${rummyRate(m)}</b></div><div class="stat">累計得点<b>${total}点</b></div><div class="stat">試合数<b>${games.length}</b></div><div class="stat">勝率（1位率）<b>${rate}%</b></div></div></div><div class="card"><h2>📈 レート履歴</h2><div class="timeline">${renderRummyRateHistory(m)}</div></div><div class="card"><h2>📜 対戦履歴</h2>${hist}</div>`}
 $('addBtn').onclick=()=>{const n=$('memberName').value.trim();if(!n){alert('表示名を入力してね');return}if(db.members.some(m=>m.name===n)){alert('同じ名前があります');return}db.members.push({name:n,carc:1000});$('memberName').value='';save();render();renderTournamentMembers();};
-$('saveMatch').onclick=()=>{if(db.members.length<2){alert('先にメンバーを2人以上登録してね');return}const ai=+$('playerA').value,bi=+$('playerB').value;if(ai===bi){alert('別のメンバーを選んでね');return}const sa=Number($('scoreA').value),sb=Number($('scoreB').value);if(Number.isNaN(sa)||Number.isNaN(sb)){alert('得点を入力してね');return}const ta=$('turnA').value,tb=$('turnB').value;if(ta===tb){alert('先手と後手を分けてね');return}const aWin=sa>sb||(sa===sb&&ta==='後手');const A=db.members[ai],B=db.members[bi];const oa=A.carc||1000,ob=B.carc||1000;A.carc=elo(oa,ob,aWin?1:0);B.carc=elo(ob,oa,aWin?0:1);const diff=sa-sb;db.history.push({date:todayKey(),a:A.name,b:B.name,winner:aWin?A.name:B.name,wTurn:aWin?ta:tb,scoreA:sa,scoreB:sb,aTurn:ta,bTurn:tb,diffText:diff>0?`A +${diff} / B -${diff}`:diff<0?`A ${diff} / B +${-diff}`:'±0',ra1:oa,ra2:A.carc,rb1:ob,rb2:B.carc});save();render();$('scoreA').value='';$('scoreB').value='';alert('結果を登録したよ！')};
+$('saveMatch').onclick=()=>{if(db.members.length<2){alert('先にメンバーを2人以上登録してね');return}if(!$('playerA').value||!$('playerB').value){alert('メンバーを選んでね');return}if(!$('scoreA').value.trim()||!$('scoreB').value.trim()){alert('得点を入力してね');return}const ai=+$('playerA').value,bi=+$('playerB').value;if(ai===bi){alert('別のメンバーを選んでね');return}const sa=Number($('scoreA').value),sb=Number($('scoreB').value);if(!Number.isFinite(sa)||!Number.isFinite(sb)){alert('得点を入力してね');return}const ta=$('turnA').value,tb=$('turnB').value;if(ta===tb){alert('先手と後手を分けてね');return}const aWin=sa>sb||(sa===sb&&ta==='後手');const A=db.members[ai],B=db.members[bi];const oa=A.carc||1000,ob=B.carc||1000;A.carc=elo(oa,ob,aWin?1:0);B.carc=elo(ob,oa,aWin?0:1);const diff=sa-sb;db.history.push({date:todayKey(),overallOrder:nextOverallOrder(),a:A.name,b:B.name,winner:aWin?A.name:B.name,wTurn:aWin?ta:tb,scoreA:sa,scoreB:sb,aTurn:ta,bTurn:tb,diffText:diff>0?`A +${diff} / B -${diff}`:diff<0?`A ${diff} / B +${-diff}`:'±0',ra1:oa,ra2:A.carc,rb1:ob,rb2:B.carc});save();render();$('scoreA').value='';$('scoreB').value='';$('turnA').value='先手';$('turnB').value='後手';window.brcResultNotice='carcResultNotice'};
 $('finishPracticeBtn').onclick=finishPractice;
 function captureRummyBaseScores(){
   for(let i=0;i<4;i++){
@@ -888,7 +1286,7 @@ function normalizeRummyScoreInput(index){
 }
 
 
-$('saveRummy').onclick=()=>{const count=rummyPlayerCount;if(db.members.length<count){alert('先にメンバーを'+count+'人以上登録してね');return}if(rummyWinnerIndex===null){alert('先に勝者を選んでね');return}syncRummyScoresFromInputs();const ids=Array.from({length:count},(_,i)=>$('r'+(i+1)).value);if(new Set(ids).size!==count){alert(count+'人とも別のメンバーを選んでね');return}const scores=Array.from({length:count},(_,i)=>Number($('rs'+(i+1)).value));if(scores.some(Number.isNaN)){alert(count+'人分の得点を入力してね');return}const players=ids.map((id,i)=>({name:db.members[id].name,score:scores[i],penalty:rummyPenaltyCounts[i]||0})).sort((a,b)=>b.score-a.score);const game={date:todayKey(),playerCount:count,players};db.rummy.push(game);save();render();['rs1','rs2','rs3','rs4'].forEach(id=>$(id).value='');rummyBaseScores=['','','',''];rummyPenaltyCounts=[0,0,0,0];rummyWinnerIndex=null;updateRummyInputStates();updateRummyPenaltyButtons();alert('ラミィの卓結果を保存したよ！')};
+$('saveRummy').onclick=()=>{const count=rummyPlayerCount;if(db.members.length<count){alert('先にメンバーを'+count+'人以上登録してね');return}if(rummyWinnerIndex===null){alert('先に勝者を選んでね');return}if(Array.from({length:count},(_,i)=>i).some(i=>i!==rummyWinnerIndex&&!$('rs'+(i+1)).value.trim())){alert('得点を入力してね');return}syncRummyScoresFromInputs();const ids=Array.from({length:count},(_,i)=>$('r'+(i+1)).value);if(ids.some(id=>id==='')||new Set(ids).size!==count){alert(count+'人とも別のメンバーを選んでね');return}const scores=Array.from({length:count},(_,i)=>Number($('rs'+(i+1)).value));if(scores.some(score=>!Number.isFinite(score))){alert(count+'人分の得点を入力してね');return}const players=ids.map((id,i)=>({name:db.members[id].name,score:scores[i],penalty:rummyPenaltyCounts[i]||0})).sort((a,b)=>b.score-a.score);const game={date:todayKey(),overallOrder:nextOverallOrder(),winner:db.members[ids[rummyWinnerIndex]].name,playerCount:count,players};db.rummy.push(game);save();render();['rs1','rs2','rs3','rs4'].forEach(id=>$(id).value='');rummyBaseScores=['','','',''];rummyPenaltyCounts=[0,0,0,0];rummyWinnerIndex=null;updateRummyInputStates();updateRummyPenaltyButtons();window.brcResultNotice='rummyResultNotice'};
 let tournamentMode='swiss';
 let tournamentState=null;
 let activeGroupTab='グループ A';
@@ -932,10 +1330,12 @@ function generateTournament(){let selected=(Array.isArray(tournamentSelectedIndi
 const Ａ_CHAR=65;
 function allRoundRobin(names,stage){const matches=[];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++)matches.push({a:names[i],b:names[j],stage,turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false});return matches}
 function tournamentWinner(match){const a=Number(match.scoreA),b=Number(match.scoreB);if(a===b)return match.turnA==='後手'?match.a:match.b;return a>b?match.a:match.b}
-function recordTournamentMatch(match){if(match.done)return;const a=Number(match.scoreA),b=Number(match.scoreB);if(match.scoreA===''||match.scoreB===''||!Number.isFinite(a)||!Number.isFinite(b)){alert('両方の得点を入力してね');return}const winner=tournamentWinner(match),loser=winner===match.a?match.b:match.a;match.winner=winner;match.done=true;match.scoreA=a;match.scoreB=b;
+function recordTournamentMatch(match,wasDone=false){if(match.done&&!wasDone)return;const a=Number(match.scoreA),b=Number(match.scoreB);if(match.scoreA===''||match.scoreB===''||!Number.isFinite(a)||!Number.isFinite(b)){alert('両方の得点を入力してね');return}const winner=tournamentWinner(match),loser=winner===match.a?match.b:match.a;match.winner=winner;match.done=true;match.scoreA=a;match.scoreB=b;
+markTournamentResult(match,wasDone);
+if(!wasDone)match.overallInHistory=true;
 if(tournamentState){if(!Array.isArray(tournamentState.matchHistory))tournamentState.matchHistory=[];if(!tournamentState.matchHistory.some(x=>x===match|| (x.a===match.a&&x.b===match.b&&x.stage===match.stage)))tournamentState.matchHistory.push({...match});}
 // 大会の対戦結果を通常のカルカソンヌ履歴にも反映する
-if(loser){const A=db.members.find(m=>m.name===match.a),B=db.members.find(m=>m.name===match.b);const oa=A?(A.carc||1000):1000,ob=B?(B.carc||1000):1000;const aWin=winner===match.a;if(A)A.carc=elo(oa,ob,aWin?1:0);if(B)B.carc=elo(ob,oa,aWin?0:1);const diff=a-b;db.history.push({date:todayKey(),a:match.a,b:match.b,winner,wTurn:(aWin?match.turnA:(match.turnA==='先手'?'後手':'先手')),scoreA:a,scoreB:b,diffText:diff>0?`A +${diff} / B -${diff}`:diff<0?`A ${diff} / B +${-diff}`:'±0',ra1:oa,ra2:A?(A.carc||1000):oa,rb1:ob,rb2:B?(B.carc||1000):ob,tournament:true,tournamentStage:match.stage,aTurn:match.turnA,bTurn:(match.turnA==='先手'?'後手':'先手')});}
+if(loser&&!wasDone){const A=db.members.find(m=>m.name===match.a),B=db.members.find(m=>m.name===match.b);const oa=A?(A.carc||1000):1000,ob=B?(B.carc||1000):1000;const aWin=winner===match.a;if(A)A.carc=elo(oa,ob,aWin?1:0);if(B)B.carc=elo(ob,oa,aWin?0:1);const diff=a-b;db.history.push({date:todayKey(),overallOrder:match.overallOrder,a:match.a,b:match.b,winner,wTurn:(aWin?match.turnA:(match.turnA==='先手'?'後手':'先手')),scoreA:a,scoreB:b,diffText:diff>0?`A +${diff} / B -${diff}`:diff<0?`A ${diff} / B +${-diff}`:'±0',ra1:oa,ra2:A?(A.carc||1000):oa,rb1:ob,rb2:B?(B.carc||1000):ob,tournament:true,tournamentStage:match.stage,aTurn:match.turnA,bTurn:(match.turnA==='先手'?'後手':'先手')});}
 if(tournamentState.mode==='double'&&loser){tournamentState.losses[loser]=(tournamentState.losses[loser]||0)+1;if(!Array.isArray(tournamentState.losersRounds))tournamentState.losersRounds=[];tournamentState.losersRounds.push({a:loser,b:null,stage:'敗者側へ移動',done:true,bye:true,winner:loser,losses:tournamentState.losses[loser]});}if(tournamentState.mode==='single'){
   selectedSingleMatchIndex=null;
   // 結果を登録した時点で、表示に使う現在回戦のスナップショットも更新する
@@ -1016,6 +1416,7 @@ function compactTournamentCard(m,kind,index,groupIndex=null,final=false,active=t
         <div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreA??''}" id="swissA_${roundIndex}_${index}"><select id="swissTurn_${roundIndex}_${index}" aria-label="先手後手"><option value="先手" ${turnAValue==='先手'?'selected':''}>先手</option><option value="後手" ${turnAValue==='後手'?'selected':''}>後手</option></select></div></div>
         <div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreB??''}" id="swissB_${roundIndex}_${index}"><select disabled><option>${turnBValue}</option></select></div></div>
         <button type="button" class="primary" onclick="saveSwissRoundMatch(${roundIndex},${index})">${done?'修正を保存':'得点を登録'}</button>
+        ${done?tournamentDeleteButton('swiss',roundIndex,index):''}
         <button type="button" class="data-action" onclick="selectedTournamentEntry=null;renderTournamentBoard()">キャンセル</button>
       </div></div>`;
     }
@@ -1107,6 +1508,7 @@ function saveSwissRoundMatch(roundIndex,index){
   if(!Number.isFinite(a)||!Number.isFinite(b)){alert('得点を確認してね');return;}
   const wasDone=!!m.done,oldWinner=m.winner,oldA=Number(m.scoreA),oldB=Number(m.scoreB),oldTurn=m.turnA;
   m.scoreA=a;m.scoreB=b;m.turnA=turnEl?.value||m.turnA||'先手';m.winner=tournamentWinner(m);m.done=true;
+  markTournamentResult(m,wasDone);
   const changed=!wasDone||oldWinner!==m.winner||oldA!==a||oldB!==b||oldTurn!==m.turnA;
   if(changed){
     // A changed earlier round invalidates all pairings created after it. Do not create the next round automatically.
@@ -1122,8 +1524,8 @@ function saveSwissRoundMatch(roundIndex,index){
     t.completed=true;t.champion=tournamentStandings()[0]?.name||null;
   }
   refreshTournamentMatchHistory(t,'swiss');
-  const appHistory=db.history.find(x=>x.tournament&&x.a===m.a&&x.b===m.b&&x.tournamentStage===m.stage);
-  if(appHistory){appHistory.scoreA=a;appHistory.scoreB=b;appHistory.winner=m.winner;appHistory.wTurn=(m.winner===m.a?m.turnA:(m.turnA==='先手'?'後手':'先手'));const d=a-b;appHistory.diffText=d>0?`A +${d} / B -${d}`:d<0?`A ${d} / B +${-d}`:'±0';}
+  const appHistory=wasDone&&!m.overallOrder&&db.history.find(x=>!x.overallOrder&&x.tournament&&x.a===m.a&&x.b===m.b&&x.tournamentStage===m.stage);
+  if(appHistory){const historyIndex=db.history.indexOf(appHistory);const rates=carcReplayStart(db.history.slice(historyIndex));appHistory.aTurn=m.turnA;appHistory.bTurn=m.turnA==='先手'?'後手':'先手';appHistory.scoreA=a;appHistory.scoreB=b;appHistory.winner=m.winner;appHistory.wTurn=(m.winner===m.a?m.turnA:(m.turnA==='先手'?'後手':'先手'));const d=a-b;appHistory.diffText=d>0?`A +${d} / B -${d}`:d<0?`A ${d} / B +${-d}`:'±0';replayCarc(historyIndex,rates);refreshPracticeArchive(appHistory.date);}
   selectedTournamentEntry=null;
   saveTournament();save();render();renderTournamentBoard();
 }
@@ -1145,10 +1547,10 @@ function createNextSwissRound(){
 }
 function openTournamentEntry(kind,index,groupIndex=null,final=false,roundIndex=null){const t=tournamentState;if(!t)return;let m=null;if(kind==='group')m=t.groups[groupIndex]?.matches[index];else if(kind==='final'){const ri=roundIndex==null?Math.max(0,(t.finalsRounds?.length||1)-1):roundIndex;m=(t.finalsRounds?.[ri]||t.finals)[index];roundIndex=ri;}else if(kind==='double'){const rounds=Array.isArray(t.winnersRounds)&&t.winnersRounds.length?t.winnersRounds:t.rounds;const ri=roundIndex==null?t.round-1:roundIndex;m=rounds?.[ri]?.[index];roundIndex=ri;}else if(kind==='swiss')m=t.matches[index];if(!m||m.bye||(!m.done&&kind==='double'&&roundIndex!==t.round-1)||(!m.done&&kind!=='double'&&kind!=='group'&&kind!=='final'))return;selectedTournamentEntry={kind,index,groupIndex,final,roundIndex};renderTournamentBoard();setTimeout(()=>document.querySelector('#tourBracketEntryPanel')?.scrollIntoView({behavior:'smooth',block:'start'}),30)}
 function currentTournamentEntryMatch(){const r=selectedTournamentEntry;if(!r||!tournamentState)return null;if(r.kind==='group')return tournamentState.groups[r.groupIndex]?.matches[r.index];if(r.kind==='final')return (tournamentState.finalsRounds?.[r.roundIndex??(tournamentState.finalsRounds?.length||1)-1]||tournamentState.finals)[r.index];return tournamentState.matches[r.index]}
-function matchHTML(m,i,groupIndex=null,final=false,roundIndex=null){if(m.bye)return `<div class="tournament-match"><div class="tournament-match-head">${escapeHTML(m.stage||'対戦')} · 不戦勝</div><b>${escapeHTML(m.a)}</b> は次へ進出</div>`;const g=groupIndex===null?'null':groupIndex;const turnA=m.turnA||'先手';const turnB=turnA==='先手'?'後手':'先手';return `<div class="tournament-match"><div class="tournament-match-head">${escapeHTML(m.stage||'対戦')} · ${m.done?'✅ 登録済み':'得点入力'}</div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreA??''}" ${m.done&&groupIndex===null&&!final?'disabled':''} id="tourA_${groupIndex===null?'x':groupIndex}_${final?'f'+(roundIndex??0):'m'}_${i}" onchange="setTournamentScore(${g},${final},${i},'a',this.value)"><select aria-label="${escapeHTML(m.a)}の先手後手" ${m.done&&groupIndex===null&&!final?'disabled':''} onchange="setTournamentTurn(${g},${final},${i},'a',this.value)"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreB??''}" ${m.done&&groupIndex===null&&!final?'disabled':''} id="tourB_${groupIndex===null?'x':groupIndex}_${final?'f'+(roundIndex??0):'m'}_${i}" onchange="setTournamentScore(${g},${final},${i},'b',this.value)"><select aria-label="${escapeHTML(m.b)}の先手後手" disabled><option>${turnB}</option></select></div></div>${m.done&&groupIndex===null&&!final?`<div class="small">🏆 ${escapeHTML(m.winner)} が勝ち上がり</div>`:`<button class="primary" onclick="saveTournamentMatch(${g},${final},${i},${roundIndex??0})">${m.done?'修正を保存':'得点を登録'}</button>`}</div>`}
+function matchHTML(m,i,groupIndex=null,final=false,roundIndex=null){if(m.bye)return `<div class="tournament-match"><div class="tournament-match-head">${escapeHTML(m.stage||'対戦')} · 不戦勝</div><b>${escapeHTML(m.a)}</b> は次へ進出</div>`;const g=groupIndex===null?'null':groupIndex;const turnA=m.turnA||'先手';const turnB=turnA==='先手'?'後手':'先手';return `<div class="tournament-match"><div class="tournament-match-head">${escapeHTML(m.stage||'対戦')} · ${m.done?'✅ 登録済み':'得点入力'}</div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreA??''}" ${m.done&&groupIndex===null&&!final?'disabled':''} id="tourA_${groupIndex===null?'x':groupIndex}_${final?'f'+(roundIndex??0):'m'}_${i}" onchange="setTournamentScore(${g},${final},${i},'a',this.value)"><select aria-label="${escapeHTML(m.a)}の先手後手" ${m.done&&groupIndex===null&&!final?'disabled':''} onchange="setTournamentTurn(${g},${final},${i},'a',this.value)"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreB??''}" ${m.done&&groupIndex===null&&!final?'disabled':''} id="tourB_${groupIndex===null?'x':groupIndex}_${final?'f'+(roundIndex??0):'m'}_${i}" onchange="setTournamentScore(${g},${final},${i},'b',this.value)"><select aria-label="${escapeHTML(m.b)}の先手後手" disabled><option>${turnB}</option></select></div></div>${m.done&&groupIndex===null&&!final?`<div class="small">🏆 ${escapeHTML(m.winner)} が勝ち上がり</div>`:`<button class="primary" onclick="saveTournamentMatch(${g},${final},${i},${roundIndex??0})">${m.done?'修正を保存':'得点を登録'}</button>${m.done?tournamentDeleteButton(final?'final':'group',final?roundIndex:groupIndex,i):''}`}</div>`}
 function setTournamentTurn(g,final,i,side,value){const m=g===null?(final?tournamentState.finals:tournamentState.matches)[i]:tournamentState.groups[g].matches[i];if(!m||m.done)return;m.turnA=side==='a'?value:(value==='先手'?'後手':'先手');if(tournamentState?.mode==='single'&&Array.isArray(tournamentState.rounds)&&tournamentState.rounds.length)tournamentState.rounds[tournamentState.rounds.length-1]=tournamentState.matches.map(x=>({...x}));saveTournament();renderTournamentBoard()}
 function setTournamentScore(g,final,i,side,value){const m=g===null?(final?tournamentState.finals:tournamentState.matches)[i]:tournamentState.groups[g].matches[i];if(m&&!m.done)m[side==='a'?'scoreA':'scoreB']=value;if(tournamentState?.mode==='single'&&Array.isArray(tournamentState.rounds)&&tournamentState.rounds.length)tournamentState.rounds[tournamentState.rounds.length-1]=tournamentState.matches.map(x=>({...x}));saveTournament()}
-function saveTournamentMatch(g,final,i,roundIndex=0){const t=tournamentState;if(!t)return;if(final){const ri=Number(roundIndex)||0;const rounds=Array.isArray(t.finalsRounds)&&t.finalsRounds.length?t.finalsRounds:[t.finals||[]];const m=rounds[ri]?.[i];if(!m||m.bye)return;const prefixA=$(`tourA_x_f${ri}_${i}`),prefixB=$(`tourB_x_f${ri}_${i}`),turnEl=prefixA?.parentElement?.querySelector('select');if(!prefixA||!prefixB||prefixA.value.trim()===''||prefixB.value.trim()===''){alert('両方の得点を入力してね');return;}const a=Number(prefixA.value),b=Number(prefixB.value);if(!Number.isFinite(a)||!Number.isFinite(b)){alert('得点を確認してね');return;}const oldWinner=m.winner;m.scoreA=a;m.scoreB=b;m.turnA=turnEl?.value||m.turnA||'先手';m.winner=tournamentWinner(m);m.done=true;rounds[ri][i]={...m};t.finalsRounds=rounds;t.finals=rounds[rounds.length-1].map(x=>({...x}));if(oldWinner!==m.winner&&ri<rounds.length-1){t.finalsRounds=t.finalsRounds.slice(0,ri+1);t.finals=t.finalsRounds[ri].map(x=>({...x}));}const current=t.finalsRounds[ri];if(current.every(x=>x.done||x.bye)&&ri===t.finalsRounds.length-1){const winners=current.map(x=>x.winner||x.a).filter(Boolean);if(winners.length===1){t.completed=true;t.champion=winners[0];}else if(winners.length===4){t.finalsRounds.push([{a:winners[0],b:winners[1],stage:'準決勝①',turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false},{a:winners[2],b:winners[3],stage:'準決勝②',turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false}]);}else if(winners.length===2){t.finalsRounds.push([{a:winners[0],b:winners[1],stage:'決勝',turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false}]);}t.finals=t.finalsRounds[t.finalsRounds.length-1].map(x=>({...x}));}t.round=t.finalsRounds.length;selectedTournamentEntry=null;saveTournament();save();render();renderTournamentBoard();return;}const m=g===null?(final?t.finals:t.matches)[i]:t.groups[g].matches[i];if(m){if(g!==null&&m.done){m.done=false;m.winner=null;}recordTournamentMatch(m);if(t.mode==='groups'&&g!==null){t.qualifiersConfirmed=false;t.qualifiers=[];t.finals=[];t.finalsRounds=[];t.showFinals=false;}}}
+function saveTournamentMatch(g,final,i,roundIndex=0){const t=tournamentState;if(!t)return;if(final){const ri=Number(roundIndex)||0;const rounds=Array.isArray(t.finalsRounds)&&t.finalsRounds.length?t.finalsRounds:[t.finals||[]];const m=rounds[ri]?.[i];if(!m||m.bye)return;const prefixA=$(`tourA_x_f${ri}_${i}`),prefixB=$(`tourB_x_f${ri}_${i}`),turnEl=prefixA?.parentElement?.querySelector('select');if(!prefixA||!prefixB||prefixA.value.trim()===''||prefixB.value.trim()===''){alert('両方の得点を入力してね');return;}const a=Number(prefixA.value),b=Number(prefixB.value);if(!Number.isFinite(a)||!Number.isFinite(b)){alert('得点を確認してね');return;}const oldWinner=m.winner,wasDone=m.done;m.scoreA=a;m.scoreB=b;m.turnA=turnEl?.value||m.turnA||'先手';m.winner=tournamentWinner(m);m.done=true;markTournamentResult(m,wasDone);rounds[ri][i]={...m};t.finalsRounds=rounds;t.finals=rounds[rounds.length-1].map(x=>({...x}));if(oldWinner!==m.winner&&ri<rounds.length-1){t.completed=false;t.champion=null;t.finalsRounds=t.finalsRounds.slice(0,ri+1);t.finals=t.finalsRounds[ri].map(x=>({...x}));}const current=t.finalsRounds[ri];if(current.every(x=>x.done||x.bye)&&ri===t.finalsRounds.length-1){const winners=current.map(x=>x.winner||x.a).filter(Boolean);if(winners.length===1){t.completed=true;t.champion=winners[0];}else if(winners.length===4){t.finalsRounds.push([{a:winners[0],b:winners[1],stage:'準決勝①',turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false},{a:winners[2],b:winners[3],stage:'準決勝②',turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false}]);}else if(winners.length===2){t.finalsRounds.push([{a:winners[0],b:winners[1],stage:'決勝',turnA:Math.random()<.5?'先手':'後手',scoreA:'',scoreB:'',winner:null,done:false}]);}t.finals=t.finalsRounds[t.finalsRounds.length-1].map(x=>({...x}));}t.round=t.finalsRounds.length;selectedTournamentEntry=null;saveTournament();save();render();renderTournamentBoard();return;}const m=g===null?(final?t.finals:t.matches)[i]:t.groups[g].matches[i];if(m){const ae=$(`tourA_${g===null?'x':g}_m_${i}`),be=$(`tourB_${g===null?'x':g}_m_${i}`);if(!ae?.value.trim()||!be?.value.trim()){alert('両方の得点を入力してね');return;}if(!Number.isFinite(Number(ae.value))||!Number.isFinite(Number(be.value))){alert('得点を確認してね');return;}const wasDone=m.done,oldWinner=m.winner,oldA=m.scoreA,oldB=m.scoreB,oldTurn=m.turnA;m.scoreA=ae.value;m.scoreB=be.value;m.turnA=ae.parentElement.querySelector('select').value;recordTournamentMatch(m,wasDone);if(t.mode==='groups'&&g!==null&&(oldWinner!==m.winner||oldA!==m.scoreA||oldB!==m.scoreB||oldTurn!==m.turnA)){t.qualifiersConfirmed=false;t.qualifiers=[];t.finals=[];t.finalsRounds=[];t.showFinals=false;t.completed=false;t.champion=null;saveTournament();renderTournamentBoard();}}}
 function tournamentPlayedMatches(){const t=tournamentState;if(!t)return[];const all=[];if(Array.isArray(t.matchHistory))all.push(...t.matchHistory);const add=m=>{if(m&&!m.bye&&!all.some(x=>x.a===m.a&&x.b===m.b&&x.stage===m.stage))all.push(m)};if(t.mode==='swiss')(t.rounds||[]).forEach(r=>r.forEach(add));else{(t.matches||[]).forEach(add);(t.groups||[]).forEach(g=>(g.matches||[]).forEach(add));(t.finals||[]).forEach(add);}return all.filter(m=>m.done&&!m.bye&&m.winner);}
 function tournamentStandings(){const t=tournamentState;if(!t)return[];const matches=tournamentPlayedMatches();const stats={};(t.participants||[]).forEach(n=>stats[n]={name:n,wins:0,diff:0,secondTurns:0,played:0});matches.forEach(m=>{if(!stats[m.a]||!stats[m.b])return;const a=Number(m.scoreA)||0,b=Number(m.scoreB)||0;stats[m.a].played++;stats[m.b].played++;stats[m.a].diff+=a-b;stats[m.b].diff+=b-a;if(m.winner===m.a)stats[m.a].wins++;if(m.winner===m.b)stats[m.b].wins++;if(m.turnA==='後手')stats[m.a].secondTurns++;else stats[m.b].secondTurns++;});return Object.values(stats).sort((a,b)=>b.wins-a.wins||b.diff-a.diff||b.secondTurns-a.secondTurns||a.name.localeCompare(b.name,'ja')).map((x,i)=>({...x,rank:i+1}));}
 function tournamentResultRows(){const ranks={};tournamentStandings().forEach(x=>ranks[x.name]=x.rank);return tournamentPlayedMatches().slice().sort((a,b)=>Math.min(ranks[a.a]||999,ranks[a.b]||999)-Math.min(ranks[b.a]||999,ranks[b.b]||999)||Math.max(ranks[a.a]||999,ranks[a.b]||999)-Math.max(ranks[b.a]||999,ranks[b.b]||999));}
@@ -1160,7 +1562,7 @@ function bracketEditHTML(m,mode,roundIndex,index){
     <div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreA??''}" id="${prefix}_a"><select id="${prefix}_turn"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div>
     <div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input type="number" inputmode="numeric" placeholder="得点" value="${m.scoreB??''}" id="${prefix}_b"><select disabled><option>${turnB}</option></select></div></div>
     ${isEdit?'<div class="small">保存すると勝者と大会順位の表示を更新します。</div>':''}
-    <button class="primary" onclick="saveBracketRoundMatch('${mode}',${roundIndex},${index})">${isEdit?'修正を保存':'得点を登録・勝ち上がり'}</button><button type="button" class="data-action" onclick="closeBracketEditor('${mode}')">キャンセル</button>
+    <button class="primary" onclick="saveBracketRoundMatch('${mode}',${roundIndex},${index})">${isEdit?'修正を保存':'得点を登録・勝ち上がり'}</button>${isEdit?tournamentDeleteButton(mode,roundIndex,index):''}<button type="button" class="data-action" onclick="closeBracketEditor('${mode}')">キャンセル</button>
   </div></div>`;
 }
 function closeBracketEditor(mode){if(mode==='single'){selectedSingleMatchIndex=null;selectedSingleRoundIndex=null;}else selectedTournamentEntry=null;renderTournamentBoard();}
@@ -1230,6 +1632,7 @@ function saveBracketRoundMatch(mode,roundIndex,index){
   const a=Number(ae.value),b=Number(be.value);if(!Number.isFinite(a)||!Number.isFinite(b)){alert('得点を確認してね');return;}
   const oldWinner=m.winner,wasDone=!!m.done;
   m.scoreA=a;m.scoreB=b;m.turnA=te?.value||m.turnA||'先手';m.winner=tournamentWinner(m);m.done=true;
+  markTournamentResult(m,wasDone);
   rounds[roundIndex][index]={...m};
   if(mode==='single')t.rounds=rounds;
   else {t.winnersRounds=rounds;t.rounds=rounds.map(r=>r.map(x=>({...x})));}
@@ -1240,8 +1643,8 @@ function saveBracketRoundMatch(mode,roundIndex,index){
     refreshTournamentMatchHistory(t,mode);
     if(t.completed){const last=rounds[rounds.length-1]||[];if(last.length===1&&last[0].done)t.champion=last[0].winner||null;}
   }
-  const appHistory=db.history.find(x=>x.tournament&&x.a===m.a&&x.b===m.b&&x.tournamentStage===m.stage);
-  if(appHistory){appHistory.scoreA=a;appHistory.scoreB=b;appHistory.winner=m.winner;appHistory.wTurn=(m.winner===m.a?m.turnA:(m.turnA==='先手'?'後手':'先手'));const d=a-b;appHistory.diffText=d>0?`A +${d} / B -${d}`:d<0?`A ${d} / B +${-d}`:'±0';}
+  const appHistory=wasDone&&!m.overallOrder&&db.history.find(x=>!x.overallOrder&&x.tournament&&x.a===m.a&&x.b===m.b&&x.tournamentStage===m.stage);
+  if(appHistory){const historyIndex=db.history.indexOf(appHistory);const rates=carcReplayStart(db.history.slice(historyIndex));appHistory.aTurn=m.turnA;appHistory.bTurn=m.turnA==='先手'?'後手':'先手';appHistory.scoreA=a;appHistory.scoreB=b;appHistory.winner=m.winner;appHistory.wTurn=(m.winner===m.a?m.turnA:(m.turnA==='先手'?'後手':'先手'));const d=a-b;appHistory.diffText=d>0?`A +${d} / B -${d}`:d<0?`A ${d} / B +${-d}`:'±0';replayCarc(historyIndex,rates);refreshPracticeArchive(appHistory.date);}
   selectedSingleMatchIndex=null;selectedSingleRoundIndex=null;selectedTournamentEntry=null;
   saveTournament();save();render();renderTournamentBoard();
   if(wasDone&&oldWinner!==m.winner&&roundIndex<rounds.length-1)alert('勝者が変わったため、次の回戦の対戦相手を更新しました。変更の影響を受ける後続回戦の結果はリセットしました。');
@@ -1261,7 +1664,7 @@ function doubleLoserBracket(t){
   const resolve=x=>typeof x==='number'?(slots[x]||null):(results[Number(x.slice(1))]?.winner||null);
   const a=resolve(pair[0]),b=resolve(pair[1]),key='L'+n++;
   const old=stored[key];const valid=!!(a&&b&&old&&old.a===a&&old.b===b&&old.done&&old.winner);
-  const m={key,a,b,stage:'敗者側 第'+(ri+1)+'回戦',scoreA:valid?old.scoreA:'',scoreB:valid?old.scoreB:'',turnA:valid?old.turnA:'先手',done:valid,winner:valid?old.winner:null};
+  const m={key,a,b,stage:'敗者側 第'+(ri+1)+'回戦',scoreA:valid?old.scoreA:'',scoreB:valid?old.scoreB:'',turnA:valid?old.turnA:'先手',done:valid,winner:valid?old.winner:null,overallOrder:valid?old.overallOrder:undefined,overallDate:valid?old.overallDate:undefined};
   results.push(m);return m;
  }));
 }
@@ -1273,6 +1676,7 @@ function saveDoubleLoserMatch(key){
  if(!aEl||!bEl||aEl.value.trim()===''||bEl.value.trim()===''){alert('両方の得点を入力してね');return;}
  const a=Number(aEl.value),b=Number(bEl.value);if(!Number.isFinite(a)||!Number.isFinite(b)){alert('得点を確認してね');return;}
  const edited={...m,scoreA:a,scoreB:b,turnA:turnEl?.value||'先手',done:true};edited.winner=tournamentWinner(edited);
+ markTournamentResult(edited,m.done);
  t.doubleLoserResults=t.doubleLoserResults||{};t.doubleLoserResults[key]=edited;
  // Discard results that no longer have the same opponents.
  doubleLoserBracket(t).flat().forEach(x=>{if(!x.done&&x.key!==key)delete t.doubleLoserResults[x.key]});
@@ -1292,7 +1696,7 @@ function doubleLoserEntryPanel(t){
  const m=key?doubleLoserBracket(t).flat().find(x=>x.key===key):null;
  if(!m)return `<section id="tourLoserEntryPanel" class="tour-bracket-entry-section"><h3>✍️ 対戦・得点入力</h3><div class="small">トーナメント全体図とは別の欄で入力・修正できます。</div><div class="tournament-status">上の敗者側トーナメントから対戦カードをタップして得点を入力・修正してね。</div></section>`;
  const turnA=m.turnA||'先手',turnB=turnA==='先手'?'後手':'先手';
- return `<section id="tourLoserEntryPanel" class="tour-bracket-entry-section"><h3>✍️ 対戦・得点入力</h3><div class="small">トーナメント全体図とは別の欄で入力・修正できます。</div><div class="single-entry-panel loser-entry-panel"><div class="tournament-match-head">${m.done?'得点を修正':'得点入力'}</div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input id="dl_${m.key}_a" type="number" inputmode="numeric" value="${m.scoreA??''}" placeholder="得点"><select id="dl_${m.key}_turn"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input id="dl_${m.key}_b" type="number" inputmode="numeric" value="${m.scoreB??''}" placeholder="得点"><select disabled><option>${turnB}</option></select></div></div><div class="small">保存すると勝者と次の対戦に反映されます。</div><div class="loser-entry-actions"><button type="button" class="primary" onclick="saveDoubleLoserMatch('${m.key}')">${m.done?'修正を保存':'得点を登録'}</button><button type="button" class="loser-close-button" onclick="selectedTournamentEntry=null;renderTournamentBoard()">キャンセル</button></div></div><div class="small" style="margin-top:12px">得点を登録・修正すると、結果と勝ち上がりに自動反映されます。</div></section>`;
+ return `<section id="tourLoserEntryPanel" class="tour-bracket-entry-section"><h3>✍️ 対戦・得点入力</h3><div class="small">トーナメント全体図とは別の欄で入力・修正できます。</div><div class="single-entry-panel loser-entry-panel"><div class="tournament-match-head">${m.done?'得点を修正':'得点入力'}</div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input id="dl_${m.key}_a" type="number" inputmode="numeric" value="${m.scoreA??''}" placeholder="得点"><select id="dl_${m.key}_turn"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input id="dl_${m.key}_b" type="number" inputmode="numeric" value="${m.scoreB??''}" placeholder="得点"><select disabled><option>${turnB}</option></select></div></div><div class="small">保存すると勝者と次の対戦に反映されます。</div><div class="loser-entry-actions"><button type="button" class="primary" onclick="saveDoubleLoserMatch('${m.key}')">${m.done?'修正を保存':'得点を登録'}</button>${m.done?tournamentDeleteButton('loser',0,m.key):''}<button type="button" class="loser-close-button" onclick="selectedTournamentEntry=null;renderTournamentBoard()">キャンセル</button></div></div><div class="small" style="margin-top:12px">得点を登録・修正すると、結果と勝ち上がりに自動反映されます。</div></section>`;
 }
 function doubleWinnerMatchNumber(ri,i,m){
   if(!m||m.bye)return null;
@@ -1334,9 +1738,9 @@ function saveDoubleFinal(index){
  const aEl=$('df_'+index+'_a'),bEl=$('df_'+index+'_b'),turnEl=$('df_'+index+'_turn');
  if(!aEl||!bEl||aEl.value.trim()===''||bEl.value.trim()===''){alert('両方の得点を入力してね');return;}
  const a=Number(aEl.value),b=Number(bEl.value);if(!Number.isFinite(a)||!Number.isFinite(b)){alert('得点を確認してね');return;}
- const oldWinner=m.winner;m.scoreA=a;m.scoreB=b;m.turnA=turnEl?.value||m.turnA||'先手';m.winner=tournamentWinner(m);m.done=true;
+ const oldWinner=m.winner,wasDone=m.done;m.scoreA=a;m.scoreB=b;m.turnA=turnEl?.value||m.turnA||'先手';m.winner=tournamentWinner(m);m.done=true;markTournamentResult(m,wasDone);
  if(index===0){
-   if(m.winner===m.b){t.doubleFinals=[m,{a:m.a,b:m.b,stage:'第2決勝（最終決戦）',turnA:'先手',scoreA:'',scoreB:'',winner:null,done:false}];t.completed=false;t.champion=null;}
+   if(m.winner===m.b){t.doubleFinals=[m,(oldWinner===m.winner&&t.doubleFinals[1])||{a:m.a,b:m.b,stage:'第2決勝（最終決戦）',turnA:'先手',scoreA:'',scoreB:'',winner:null,done:false}];t.completed=!!t.doubleFinals[1].done;t.champion=t.doubleFinals[1].winner||null;}
    else {t.doubleFinals=[m];t.completed=true;t.champion=m.winner;}
  }else{t.doubleFinals=t.doubleFinals.slice(0,2);t.doubleFinals[1]=m;t.completed=true;t.champion=m.winner;}
  if(index===0&&oldWinner!==m.winner&&m.winner===m.a){t.doubleFinals=[m];t.completed=true;t.champion=m.winner;}
@@ -1352,7 +1756,7 @@ function doubleFinalEntryPanel(t){
  const finals=doubleFinalMatches(t);const m=Number.isInteger(index)?finals[index]:null;
  if(!m)return `<section id="tourDoubleFinalEntry" class="tour-bracket-entry-section"><h3>✍️ 決勝・得点入力</h3><div class="small">決勝カードをタップして得点を入力・修正してね。</div></section>`;
  const turnA=m.turnA||'先手',turnB=turnA==='先手'?'後手':'先手';
- return `<section id="tourDoubleFinalEntry" class="tour-bracket-entry-section"><h3>✍️ 決勝・得点入力</h3><div class="single-entry-panel"><div class="tournament-match-head">${escapeHTML(m.stage)}｜${m.done?'得点を修正':'得点入力'}</div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input id="df_${index}_a" type="number" inputmode="numeric" value="${m.scoreA??''}" placeholder="得点"><select id="df_${index}_turn"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input id="df_${index}_b" type="number" inputmode="numeric" value="${m.scoreB??''}" placeholder="得点"><select disabled><option>${turnB}</option></select></div></div><div class="loser-entry-actions"><button type="button" class="primary" onclick="saveDoubleFinal(${index})">${m.done?'修正を保存':'得点を登録'}</button><button type="button" class="loser-close-button" onclick="selectedTournamentEntry=null;renderTournamentBoard()">キャンセル</button></div></div></section>`;
+ return `<section id="tourDoubleFinalEntry" class="tour-bracket-entry-section"><h3>✍️ 決勝・得点入力</h3><div class="single-entry-panel"><div class="tournament-match-head">${escapeHTML(m.stage)}｜${m.done?'得点を修正':'得点入力'}</div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.a)}</b><div class="tournament-match-row"><input id="df_${index}_a" type="number" inputmode="numeric" value="${m.scoreA??''}" placeholder="得点"><select id="df_${index}_turn"><option value="先手" ${turnA==='先手'?'selected':''}>先手</option><option value="後手" ${turnA==='後手'?'selected':''}>後手</option></select></div></div><div class="tournament-match-player"><b class="tournament-match-name">${escapeHTML(m.b)}</b><div class="tournament-match-row"><input id="df_${index}_b" type="number" inputmode="numeric" value="${m.scoreB??''}" placeholder="得点"><select disabled><option>${turnB}</option></select></div></div><div class="loser-entry-actions"><button type="button" class="primary" onclick="saveDoubleFinal(${index})">${m.done?'修正を保存':'得点を登録'}</button>${m.done?tournamentDeleteButton('doubleFinal',0,index):''}<button type="button" class="loser-close-button" onclick="selectedTournamentEntry=null;renderTournamentBoard()">キャンセル</button></div></div></section>`;
 }
 
 function doubleLoserSlotForMatch(ri,i,m){
@@ -1498,7 +1902,15 @@ function showTournamentPanel(panel){const matches=$('tourMatchSection'),standing
 function scrollTournamentRound(direction){const pages=$('tourRoundPages');if(pages)pages.scrollBy({left:direction*pages.clientWidth,behavior:'smooth'});}
 function updateTournamentRoundIndicator(){const pages=$('tourRoundPages'),label=$('tourRoundIndicator');if(!pages||!label)return;const index=Math.round(pages.scrollLeft/Math.max(1,pages.clientWidth));label.textContent='第'+(index+1)+'回戦';}
 
-function saveTournament(){if(!tournamentState)return;brcSet('brc-tournament-current',JSON.stringify(tournamentState));}
+function saveTournament(){
+  if(!tournamentState)return;
+  const previous=JSON.parse(localStorage.getItem('brc-tournament-current')||'null');
+  const same=previous?.overallTournamentId&&previous.overallTournamentId===tournamentState.overallTournamentId;
+  tournamentState.overallTournamentId ||= crypto.randomUUID();
+  syncTournamentRatings(same?previous:null,tournamentState);
+  localStorage.setItem('brc-tournament-current',JSON.stringify(tournamentState));
+  save();
+}
 function loadTournament(){try{tournamentState=JSON.parse(localStorage.getItem('brc-tournament-current')||'null');if(tournamentState){if(!Array.isArray(tournamentState.matchHistory))tournamentState.matchHistory=[];if(tournamentState.mode==='groups'&&tournamentState.qualifiersConfirmed&&!Array.isArray(tournamentState.finalsRounds))tournamentState.finalsRounds=[(tournamentState.finals||[]).map(m=>({...m}))];}if(tournamentState&&tournamentState.mode==='swiss'){if(!Array.isArray(tournamentState.rounds)||!tournamentState.rounds.length)tournamentState.rounds=[tournamentState.matches||[]];if(!tournamentState.roundCount)tournamentState.roundCount=3;}}catch(e){tournamentState=null}}
 function escapeHTML(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
 $('turnA').addEventListener('change',()=>{if(syncingTurns)return;syncingTurns=true;$('turnB').value=$('turnA').value==='先手'?'後手':'先手';syncingTurns=false});
@@ -1528,7 +1940,7 @@ function renderPracticeCarcResults(){
     const diff=Math.abs(winnerScore-loserScore);
     const winnerRate=aWon?`${h.ra1}→${h.ra2}`:`${h.rb1}→${h.rb2}`;
     const loserRate=aWon?`${h.rb1}→${h.rb2}`:`${h.ra1}→${h.ra2}`;
-    return `<div class="history"><div class="history-head"><div class="history-body"><div><b>🏆 ${escapeHTML(winnerName)}（${escapeHTML(winnerTurn)}）－${escapeHTML(loserName)}</b></div><div><b>${winnerScore}－${loserScore}</b>　得失点差 ${diff}</div><div class="small">${escapeHTML(winnerName)} ${winnerRate} / ${escapeHTML(loserName)} ${loserRate}</div></div><button class="iconbtn del" onclick="deleteHistory(${index})">🗑️</button></div></div>`;
+    return `<div class="history"><div class="history-head"><div class="history-body"><div><b>🏆 ${escapeHTML(winnerName)}（${escapeHTML(winnerTurn)}）－${escapeHTML(loserName)}</b></div><div><b>${winnerScore}－${loserScore}</b>　得失点差 ${diff}</div><div class="small">${escapeHTML(winnerName)} ${winnerRate} / ${escapeHTML(loserName)} ${loserRate}</div></div>${activeGroupMatch(h)?'':`<button class="iconbtn edit" aria-label="結果を訂正" onclick="editHistory(${index})">✏️</button>`}<button class="iconbtn del" onclick="deleteHistory(${index})">🗑️</button></div></div>`;
   }).join('');
 }
 
@@ -1547,10 +1959,10 @@ function savePracticeHistory(){
   save();
 }
 
-function saveTodayPracticeHistory(){
-  const today=todayKey();
+function saveTodayPracticeHistory(today=todayKey(),replace=false){
   const histories=getPracticeHistory();
-  if(histories.some(h=>h&&h.date===today))return false;
+  const existing=histories.findIndex(h=>h&&h.date===today);
+  if(existing>=0&&!replace)return false;
 
   const carcTotals={};
   db.history.forEach(h=>{
@@ -1586,15 +1998,17 @@ function saveTodayPracticeHistory(){
     players:(g.players||[]).map(p=>({name:p.name,score:p.score}))
   }));
 
-  const rummyRanking=getTodayRummyRanking();
+  const rummyRanking=getTodayRummyRanking(today);
 
-  histories.push({
+  const archive={
     date:today,
     carcResults:todayCarcResults,
     carcRanking,
     rummyResults:todayRummyResults,
     rummyRanking
-  });
+  };
+  if(existing>=0)histories[existing]={...histories[existing],...archive};
+  else histories.push(archive);
   savePracticeHistory();
   return true;
 }
@@ -1647,15 +2061,14 @@ function rummyRate(m){
   return Math.max(0,Math.round(1000+(m.rummyMu-TS_MU0)*40));
 }
 
-function updateRummyTrueSkill(ranking){
+function updateRummyTrueSkill(ranking,date=todayKey()){
   const members=ranking.map(r=>db.members.find(m=>m.name===r.name)).filter(Boolean);
   members.forEach(m=>{
     ensureRummyMemberFields(m);
     if(!Array.isArray(m.rummyRateHistory))m.rummyRateHistory=[];
   });
 
-  const beforeRates={};
-  members.forEach(m=>beforeRates[m.name]=rummyRate(m));
+  const beforeRates=new Map(members.map(m=>[m.name,{rate:rummyRate(m),mu:m.rummyMu,games:m.rummyGames}]));
 
   for(let i=0;i<members.length;i++){
     for(let j=i+1;j<members.length;j++){
@@ -1686,12 +2099,14 @@ function updateRummyTrueSkill(ranking){
   }
 
   members.forEach(m=>{
-    const before=beforeRates[m.name];
+    const {rate:before,mu:beforeMu,games:beforeGames}=beforeRates.get(m.name);
     const after=rummyRate(m);
     const delta=after-before;
     const rankRow=ranking.find(r=>r.name===m.name);
     m.rummyRateHistory.push({
-      date:todayKey(),
+      date,
+      beforeMu,
+      beforeGames,
       before,
       after,
       delta,
@@ -1702,8 +2117,7 @@ function updateRummyTrueSkill(ranking){
   });
 }
 
-function getTodayRummyRanking(){
-  const today=todayKey();
+function getTodayRummyRanking(today=todayKey()){
   const totals={};
 
   db.rummy.forEach(game=>{
@@ -1729,6 +2143,8 @@ function renderPracticeFinishStatus(){
   const box=$('practiceFinishStatus');
   const btn=$('finishPracticeBtn');
   if(!box||!btn)return;
+  btn.hidden=window.brcIsAdmin!==true;
+  btn.style.display=btn.hidden?'none':'';
 
   const done=localStorage.getItem('brc-practice-finished-'+todayKey())==='1';
   if(done){
@@ -1743,6 +2159,7 @@ function renderPracticeFinishStatus(){
 }
 
 function finishPractice(){
+  if(window.brcIsAdmin!==true){alert("管理者のみ利用できます");return;}
   const today=todayKey();
   const key='brc-practice-finished-'+today;
 
@@ -1760,13 +2177,10 @@ function finishPractice(){
   if(!confirm('今日のラミィキューブランキングを確定して、レーティングを更新しますか？'))return;
 
   updateRummyTrueSkill(ranking);
-  savePracticeHistory();
   saveTodayPracticeHistory();
-  brcSet(key,'1');
-  renderPracticeFinishStatus();
-  renderPracticeSummary();
-  render();
-  alert('練習会を終了して、ラミィキューブのレーティングを更新しました！');
+  localStorage.setItem(key,'1');
+  window.brcPracticeFinishPending=true;
+  save();
 }
 
 function switchPracticeGame(game){
@@ -1841,7 +2255,7 @@ function renderPracticeRummyResults(){
     const index=db.rummy.indexOf(g);
     const players=g.players||[];
     const rows=players.map((p,j)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><span>${j+1}位 <b>${escapeHTML(p.name)}</b> ${p.score}点</span></div>`).join('');
-    return `<div class="history"><div class="history-head"><div class="history-body">${rows}</div><button class="iconbtn del" onclick="deleteRummy(${index})">🗑️</button></div></div>`;
+    return `<div class="history"><div class="history-head"><div class="history-body">${rows}</div><button class="iconbtn edit" aria-label="卓結果を訂正" onclick="editRummy(${index})">✏️</button><button class="iconbtn del" onclick="deleteRummy(${index})">🗑️</button></div></div>`;
   }).join('');
 }
 
@@ -1888,8 +2302,9 @@ function exportData(){
   const backup=JSON.parse(JSON.stringify(db));
   backup.exportedAt=new Date().toISOString();
   backup.app='BRC Play';
-  backup.build='Build254';
+  backup.build='Build257';
   backup.tournamentState=tournamentState;
+  backup.practiceFinishedFlags=JSON.parse(brcSnapshot()).flags;
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
@@ -1919,6 +2334,15 @@ function importData(input){
       });
       if(!confirm('現在のBRC Playデータを、このバックアップで上書きしますか？'))return;
       if(imported.tournamentState)brcSet('brc-tournament-current',JSON.stringify(imported.tournamentState));else brcRemove('brc-tournament-current');loadTournament();db=imported;delete db.tournamentState;
+      if(imported.practiceFinishedFlags&&typeof imported.practiceFinishedFlags==='object'){
+        for(const key of Object.keys(localStorage))if(key.startsWith('brc-practice-finished-'))localStorage.removeItem(key);
+        for(const [key,value] of Object.entries(imported.practiceFinishedFlags))if(/^brc-practice-finished-\d{4}-\d{2}-\d{2}$/.test(key)&&value==='1')localStorage.setItem(key,value);
+      }
+      if(!imported.practiceFinishedFlags){
+        for(const key of Object.keys(localStorage))if(key.startsWith('brc-practice-finished-'))localStorage.removeItem(key);
+        for(const h of db.practiceHistory)if(/^\d{4}-\d{2}-\d{2}$/.test(h.date))localStorage.setItem('brc-practice-finished-'+h.date,'1');
+      }
+      delete db.practiceFinishedFlags;
       delete db.exportedAt;
       delete db.app;
       delete db.build;
@@ -1976,9 +2400,120 @@ function button(label,fn,parent=actions){const b=document.createElement('button'
 function login(){const e=document.createElement('input'),p=document.createElement('input');e.type='email';e.placeholder='管理者メールアドレス';p.type='password';p.placeholder='パスワード';e.autocomplete='username';p.autocomplete='current-password';e.setAttribute('aria-label','管理者メールアドレス');p.setAttribute('aria-label','パスワード');const group=document.createElement('div'),title=document.createElement('div');group.className='cloud-login';title.className='cloud-login-title';title.textContent='管理者の方はこちら';group.append(title,e,p);actions.append(group);button('管理者ログイン',async()=>{await signInWithEmailAndPassword(auth,e.value,p.value);p.value=''},group)}
 function fail(e){ready=false;failed=true;lock('同期できません：'+e.message+'。端末データをバックアップしてから再接続してください。');button('再接続（共有データを読み直す）',()=>{if(confirm('未送信の変更は共有データで置き換わります。バックアップは済みましたか？'))location.reload()})}
 function preserve(raw){localStorage.setItem('brc249-recovery-'+Date.now(),raw)}
-async function startShared(g){if(g!==generation||failed)return;lock('共有データを確認しています…');const snap=await getDocFromServer(shared);if(g!==generation)return;if(!snap.exists()){lock('共有データはまだありません。管理者の初回移行をお待ちください。');if(window.brcIsAdmin)button('この端末のデータを初回移行',async()=>{if(!confirm('この端末が正しい最新版のデータを持っていますか？先にバックアップしてください。'))return;const raw=brcSnapshot();await runTransaction(fs,async tx=>{if((await tx.get(shared)).exists())throw Error('すでに移行済みです');tx.set(shared,{payload:raw,revision:1,updatedAt:serverTimestamp()})});await startShared(g)});else button('再確認',()=>startShared(g));return}
-const d=snap.data();if(brcSnapshot()!==d.payload)preserve(brcSnapshot());brcApply(d.payload);rev=d.revision;ready=true;unlock();unsub();unsub=onSnapshot(shared,{includeMetadataChanges:true},s=>{if(g!==generation||!ready||busy||s.metadata.hasPendingWrites||s.metadata.fromCache)return;if(!s.exists()){fail(Error('共有データが削除されました'));return}const d=s.data();if(d.revision!==rev){try{brcApply(d.payload);rev=d.revision;status.textContent='☁️ 他端末の更新を反映しました'}catch(e){fail(e)}}},fail)}
-window.brcChanged=()=>{if(!ready||busy||queued)return;queued=true;queueMicrotask(async()=>{queued=false;if(!ready)return;busy=true;const expected=rev,raw=brcSnapshot();lock('共有データを保存しています…');try{if(new TextEncoder().encode(raw).length>950000)throw Error('共有データの容量上限に近づきました');await runTransaction(fs,async tx=>{const s=await tx.get(shared);if(!s.exists()||s.data().revision!==expected)throw Error('別端末が先に更新しました。今回の入力は未送信です');tx.update(shared,{payload:raw,revision:expected+1,updatedAt:serverTimestamp()})});rev=expected+1;busy=false;await startShared(generation)}catch(e){busy=false;try{preserve(raw)}catch(_){}fail(e)}})};
+function hasPracticeProtection(data){
+  return typeof data.practiceState==='string'&&data.protocolRevision===data.revision;
+}
+
+function writeCloudFields(raw,revision){
+  return {...splitCloudState(raw),revision,protocolRevision:revision,updatedAt:serverTimestamp()};
+}
+
+async function startShared(g){
+  if(g!==generation||failed)return;
+  lock('共有データを確認しています…');
+  const snap=await getDocFromServer(shared);
+  if(g!==generation)return;
+
+  if(!snap.exists()){
+    lock('共有データはまだありません。管理者の初回移行をお待ちください。');
+    if(window.brcIsAdmin)button('この端末のデータを初回移行',async()=>{
+      if(!confirm('この端末が正しい最新版のデータを持っていますか？先にバックアップしてください。'))return;
+      await runTransaction(fs,async tx=>{
+        if((await tx.get(shared)).exists())throw Error('すでに移行済みです');
+        tx.set(shared,writeCloudFields(brcSnapshot(),1));
+      });
+      await startShared(g);
+    });
+    else button('再確認',()=>startShared(g));
+    return;
+  }
+
+  const data=snap.data();
+  if(!hasPracticeProtection(data)){
+    lock('管理者による共有データの更新をお待ちください。');
+    if(window.brcIsAdmin)button('共有データのバックアップ',()=>downloadCloudBackup(data.payload));
+    if(window.brcIsAdmin)button('練習会の保護を有効にする',async()=>{
+      if(!confirm('共有データを更新します。先に共有データのバックアップを保存してください。更新後は新しいビルドを利用してください。'))return;
+      await runTransaction(fs,async tx=>{
+        const current=await tx.get(shared);
+        if(!current.exists()||current.data().revision!==data.revision||hasPracticeProtection(current.data()))throw Error('共有データが変わりました。再確認してください。');
+        tx.update(shared,writeCloudFields(current.data().payload,data.revision+1));
+      });
+      await startShared(g);
+    });
+    button('再確認',()=>startShared(g));
+    return;
+  }
+
+  const raw=joinCloudState(data);
+  if(brcSnapshot()!==raw)preserve(brcSnapshot());
+  brcApply(raw);
+  rev=data.revision;
+  ready=true;
+  unlock();
+  unsub();
+  unsub=onSnapshot(shared,{includeMetadataChanges:true},s=>{
+    if(g!==generation||!ready||busy||s.metadata.hasPendingWrites||s.metadata.fromCache)return;
+    if(!s.exists()){fail(Error('共有データが削除されました'));return;}
+    const latest=s.data();
+    if(latest.revision===rev)return;
+    try{
+      if(!hasPracticeProtection(latest))throw Error('共有データの保護を確認できません');
+      brcApply(joinCloudState(latest));
+      rev=latest.revision;
+      status.textContent='☁️ 他端末の更新を反映しました';
+    }catch(e){fail(e);}
+  },fail);
+}
+
+function downloadCloudBackup(raw){
+  const snapshot=JSON.parse(raw);
+  const a=document.createElement('a');
+  const blob=new Blob([JSON.stringify({...snapshot.data,tournamentState:snapshot.tournament,practiceFinishedFlags:snapshot.flags},null,2)],{type:'application/json'});
+  a.href=URL.createObjectURL(blob);
+  a.download='BRC-Play-before-Build257.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+window.brcChanged=()=>{
+  if(!ready||busy||queued)return;
+  queued=true;
+  queueMicrotask(async()=>{
+    queued=false;
+    if(!ready)return;
+    busy=true;
+    const g=generation,expected=rev,raw=brcSnapshot(),finished=window.brcPracticeFinishPending;
+    window.brcPracticeFinishPending=false;
+    lock('共有データを保存しています…');
+    try{
+      const fields=writeCloudFields(raw,expected+1);
+      await runTransaction(fs,async tx=>{
+        const s=await tx.get(shared);
+        if(!s.exists()||s.data().revision!==expected||!hasPracticeProtection(s.data()))throw Error('別端末が先に更新しました。今回の入力は未送信です');
+        if(!window.brcIsAdmin){
+          // Preserve the exact protected value read in this transaction.
+          const {practiceState,...ordinaryFields}=fields;
+          tx.update(shared,ordinaryFields);
+        }else{
+          tx.update(shared,fields);
+        }
+      });
+      if(g!==generation)return;
+      await startShared(g);
+      if(g!==generation||!ready)return;
+      if(finished){
+        show('practice');
+        $('practiceFinishStatus').textContent='練習会を終了し、ラミィキューブのレーティングを更新しました。';
+      }
+      if(window.brcResultNotice){resultNotice(window.brcResultNotice);window.brcResultNotice=null;}
+    }catch(e){
+      window.brcResultNotice=null;
+      try{preserve(raw)}catch(_){}
+      if(g===generation)fail(e);
+    }finally{if(g===generation)busy=false;}
+  });
+};
 let adminUnsub=()=>{},deviceList=[],knownPending=null,accountOpen=false,expanded=false,deviceError='',deviceLoaded=false;
 const badge=document.getElementById('pendingBadge');
 const toast=document.createElement('div');toast.id='approvalToast';toast.hidden=true;toast.setAttribute('role','status');document.body.append(toast);
@@ -1987,7 +2522,7 @@ function resetAdmin(){adminUnsub();adminUnsub=()=>{};deviceList=[];knownPending=
 function watchAdmin(g){adminUnsub=onSnapshot(collection(fs,'devices'),{includeMetadataChanges:true},snap=>{if(g!==generation||!window.brcIsAdmin||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;deviceList=snap.docs;deviceLoaded=true;deviceError='';const pending=new Set(deviceList.filter(s=>s.data().approved!==true).map(s=>s.id));const added=knownPending===null?pending.size:[...pending].filter(id=>!knownPending.has(id)).length;knownPending=pending;badge.textContent=`未承認 ${pending.size}件`;badge.hidden=!pending.size;if(!pending.size)toast.hidden=true;else if(added&&!accountOpen&&ready&&!busy)notifyRequests(added);if(accountOpen)renderDevices()},e=>{if(g!==generation)return;deviceError=e.message;badge.hidden=true;if(accountOpen)renderDevices()})}
 function renderDevices(){const target=document.getElementById('deviceGroups');if(!target||!accountOpen)return;target.replaceChildren();if(deviceError||!deviceLoaded){target.textContent=deviceError?'端末一覧の取得に失敗：'+deviceError:'端末一覧を取得しています…';return}const pending=deviceList.filter(s=>s.data().approved!==true),approved=deviceList.filter(s=>s.data().approved===true);function addRows(parent,list,isApproved){if(!list.length){const empty=document.createElement('p');empty.textContent='該当する端末はありません';parent.append(empty)}for(const s of list){const d=s.data(),row=document.createElement('div'),label=document.createElement('span');row.className='device-row';label.textContent=d.label||'端末';row.append(label);button(isApproved?'承認解除':'承認',async()=>{if(isApproved&&!confirm('この端末の承認を解除しますか？'))return;if(isApproved)await deleteDoc(s.ref);else await updateDoc(s.ref,{approved:true})},row);parent.append(row)}}const group=document.createElement('div');group.className='device-group';const heading=document.createElement('div');heading.className='device-heading';heading.textContent=`承認待ち（${pending.length}件）`;group.append(heading);addRows(group,pending,false);target.append(group);const details=document.createElement('details');details.className='device-group';details.open=expanded;details.ontoggle=()=>{expanded=details.open};const summary=document.createElement('summary');summary.textContent=`承認済み端末（${approved.length}件）`;details.append(summary);addRows(details,approved,true);target.append(details)}
 window.brcAccount=()=>{if(!ready||busy||failed)return;lock(window.brcIsAdmin?'管理者：端末管理':'端末情報');accountOpen=true;toast.hidden=true;button('戻る',()=>unlock());if(!window.brcIsAdmin)login();if(window.brcIsAdmin){const groups=document.createElement('div');groups.id='deviceGroups';groups.style.display='grid';groups.style.gap='12px';actions.append(groups);renderDevices()}button('ログアウト',async()=>{if(confirm('ログアウトしますか？匿名端末は再承認が必要になる場合があります。'))await signOut(auth)})};
-onAuthStateChanged(auth,async user=>{const g=++generation;unsub();deviceUnsub();resetAdmin();ready=false;failed=false;window.brcIsAdmin=user?.uid===ADMIN;lock('認証を確認しています…');try{if(!user){lock('初回利用：端末の承認が必要です');button('メンバーとして利用する',()=>signInAnonymously(auth));login();return}if(window.brcIsAdmin){await startShared(g);if(g===generation)watchAdmin(g);return}const ref=doc(fs,'devices',user.uid);const s=await getDocFromServer(ref);if(!s.exists()){lock('端末の承認申請');const name=document.createElement('input');name.placeholder='名前・端末名';actions.append(name);button('承認を申請',async()=>{if(!name.value.trim())throw Error('名前を入力してください');await setDoc(ref,{approved:false,label:name.value.trim().slice(0,80),createdAt:serverTimestamp()});location.reload()});login();return}deviceUnsub=onSnapshot(ref,{includeMetadataChanges:true},async s=>{if(g!==generation||s.metadata.fromCache||s.metadata.hasPendingWrites)return;try{if(s.exists()&&s.data().approved===true){if(!ready&&!busy&&!failed)await startShared(g)}else{ready=false;unsub();if(!s.exists()){lock('端末の承認が解除されました。再度利用するには承認申請が必要です。');button('承認申請画面へ',()=>location.reload());login()}else{lock('管理者の承認待ちです。端末ID：'+user.uid);login();button('再確認',()=>location.reload())}}}catch(e){fail(e)}},fail)}catch(e){fail(e)}});
+onAuthStateChanged(auth,async user=>{const g=++generation;unsub();deviceUnsub();resetAdmin();ready=false;busy=false;queued=false;failed=false;window.brcPracticeFinishPending=false;window.brcIsAdmin=user?.uid===ADMIN;lock('認証を確認しています…');try{if(!user){lock('初回利用：端末の承認が必要です');button('メンバーとして利用する',()=>signInAnonymously(auth));login();return}if(window.brcIsAdmin){await startShared(g);if(g===generation)watchAdmin(g);return}const ref=doc(fs,'devices',user.uid);const s=await getDocFromServer(ref);if(!s.exists()){lock('端末の承認申請');const name=document.createElement('input');name.placeholder='名前・端末名';actions.append(name);button('承認を申請',async()=>{if(!name.value.trim())throw Error('名前を入力してください');await setDoc(ref,{approved:false,label:name.value.trim().slice(0,80),createdAt:serverTimestamp()});location.reload()});login();return}deviceUnsub=onSnapshot(ref,{includeMetadataChanges:true},async s=>{if(g!==generation||s.metadata.fromCache||s.metadata.hasPendingWrites)return;try{if(s.exists()&&s.data().approved===true){if(!ready&&!busy&&!failed)await startShared(g)}else{ready=false;unsub();if(!s.exists()){lock('端末の承認が解除されました。再度利用するには承認申請が必要です。');button('承認申請画面へ',()=>location.reload());login()}else{lock('管理者の承認待ちです。端末ID：'+user.uid);login();button('再確認',()=>location.reload())}}}catch(e){fail(e)}},fail)}catch(e){fail(e)}});
 window.addEventListener('offline',()=>{if(ready&&!busy)fail(Error('インターネット接続が切れました'))});
 </script>
 </body>
